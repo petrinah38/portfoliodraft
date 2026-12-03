@@ -42,6 +42,7 @@
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
       .reveal { opacity: 1 !important; transform: none !important; transition: none !important; }
+      .brands-marquee-track { animation: none !important; }
     }
 
     body {
@@ -338,27 +339,7 @@
       font-weight: 700;
     }
 
-    .btn-outline {
-      background: #FFFFFF;
-      color: var(--ink);
-      border: 1px solid var(--border-ink);
-      padding: 11px 20px;
-      border-radius: 8px;
-      text-decoration: none;
-      font-size: 0.88rem;
-      font-weight: 600;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      transition: border-color 0.2s, transform 0.15s;
-    }
-
-    .btn-outline:hover {
-      border-color: var(--ink);
-      transform: translateY(-1px);
-    }
-
-    /* Profile Photo Frame (Zoomed & Centred on Petrina in the Bottom-Centre of Shot) + Hibiscus Sticker */
+    /* Profile Photo Frame (Chest-Up Crop, Centred Face + Waterfall Backdrop) + Hibiscus Sticker */
     .pfp-holder {
       position: relative;
       width: 164px;
@@ -384,9 +365,9 @@
       width: 100%;
       height: 100%;
       object-fit: cover;
-      object-position: 50% 88%;
-      transform: scale(1.75);
-      transform-origin: 50% 88%;
+      object-position: 50% 62%;
+      transform: scale(1.22);
+      transform-origin: 50% 62%;
       display: block;
     }
 
@@ -418,7 +399,7 @@
     }
 
     /* =========================================================
-       SCROLLABLE CIRCULAR BRAND FLIP CARDS + LEFT & RIGHT PAW ARROWS
+       CONTINUOUS AUTO-SCROLLING TICKER (MARQUEE) OF BRAND FLIP CIRCLES
        ========================================================= */
     .brands-zone {
       margin-top: 38px;
@@ -430,7 +411,7 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 10px;
+      margin-bottom: 8px;
     }
 
     .brands-zone-title {
@@ -441,55 +422,39 @@
       color: var(--terracotta);
     }
 
-    .brands-carousel-wrap {
-      display: flex;
-      align-items: center;
-      gap: 8px;
+    .brands-marquee-viewport {
+      width: 100%;
+      overflow: hidden;
+      padding: 22px 0 26px;
       position: relative;
+      -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 5%, #000 95%, transparent 100%);
+      mask-image: linear-gradient(to right, transparent 0%, #000 5%, #000 95%, transparent 100%);
     }
 
-    .brands-scroll-track {
+    .brands-marquee-track {
       display: flex;
-      gap: 18px;
-      overflow-x: auto;
-      padding: 20px 14px 24px;
-      scroll-snap-type: x mandatory;
-      -webkit-overflow-scrolling: touch;
-      scrollbar-width: none;
-      -ms-overflow-style: none;
-      flex: 1;
+      width: max-content;
+      animation: brandsTicker 32s linear infinite;
     }
 
-    .brands-scroll-track::-webkit-scrollbar {
-      display: none;
+    .brands-marquee-viewport:hover .brands-marquee-track,
+    .brands-marquee-viewport:focus-within .brands-marquee-track {
+      animation-play-state: paused;
     }
 
-    /* Left & Right Pointing Cat Paw Scroll Buttons */
-    .paw-scroll-btn {
-      flex-shrink: 0;
-      background: transparent;
-      border: none;
-      outline: none;
-      padding: 4px;
-      cursor: pointer;
+    .brands-marquee-group {
       display: flex;
-      align-items: center;
-      justify-content: center;
-      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.2s ease;
+      gap: 20px;
+      padding-right: 20px;
     }
 
-    .paw-scroll-btn:hover {
-      transform: scale(1.14);
-    }
-
-    .paw-scroll-btn:focus {
-      outline: none;
-    }
-
-    .paw-scroll-btn svg {
-      width: 38px;
-      height: 38px;
-      display: block;
+    @keyframes brandsTicker {
+      0% {
+        transform: translateX(0);
+      }
+      100% {
+        transform: translateX(-50%);
+      }
     }
 
     /* Pure Circular Flip Card — Zero Square Bounding Box */
@@ -498,7 +463,6 @@
       height: 138px;
       border-radius: 50%;
       perspective: 1000px;
-      scroll-snap-align: start;
       cursor: pointer;
       position: relative;
       z-index: 1;
@@ -618,6 +582,14 @@
       font-size: clamp(2.05rem, 4vw, 2.7rem);
       font-weight: 400;
       line-height: 1.05;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .title-emoji {
+      font-size: 0.78em;
+      line-height: 1;
     }
 
     .section-sub {
@@ -840,7 +812,7 @@
     }
 
     /* =========================================================
-       SECTION 04: CONTACT FOOTER
+       SECTION 04: CONTACT FOOTER (UNIFORM BOXED BUTTONS)
        ========================================================= */
     .contact-eyebrow {
       font-size: 0.75rem;
@@ -858,6 +830,10 @@
       line-height: 1.08;
       color: var(--ink);
       margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
     }
 
     .sec-contact p {
@@ -871,40 +847,34 @@
       display: flex;
       align-items: center;
       flex-wrap: wrap;
-      gap: 16px;
+      gap: 12px;
     }
 
-    .btn-dark {
-      background: var(--ink);
-      color: var(--sheet-cream);
-      border: none;
-      padding: 11px 20px;
-      border-radius: 8px;
+    .contact-box-btn {
+      background: #FFFFFF;
+      color: var(--ink);
+      border: 1.5px solid var(--border-ink);
+      padding: 12px 22px;
+      border-radius: 10px;
       font-family: inherit;
-      font-size: 0.88rem;
+      font-size: 0.9rem;
       font-weight: 700;
+      text-decoration: none;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
+      justify-content: center;
       gap: 8px;
-      transition: background 0.2s, transform 0.15s;
+      box-shadow: 0 4px 12px rgba(34, 43, 35, 0.04);
+      transition: border-color 0.2s ease, background-color 0.2s ease, color 0.2s ease, transform 0.18s ease, box-shadow 0.2s ease;
     }
 
-    .btn-dark:hover {
-      background: var(--terracotta);
-      transform: translateY(-1px);
-    }
-
-    .contact-link {
+    .contact-box-btn:hover {
+      border-color: var(--terracotta);
+      background-color: var(--terracotta-soft);
       color: var(--ink);
-      font-size: 0.9rem;
-      font-weight: 600;
-      text-decoration: underline;
-      text-underline-offset: 4px;
-    }
-
-    .contact-link:hover {
-      color: var(--terracotta);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 18px rgba(34, 43, 35, 0.09);
     }
 
     /* Scroll Reveal */
@@ -1279,7 +1249,7 @@
             </p>
           </div>
 
-          <!-- Profile Photo Frame (Centred on Petrina) + Hibiscus Sticker -->
+          <!-- Profile Photo Frame (Chest-Up Crop, Face Centred + Waterfall Backdrop) + Hibiscus Sticker -->
           <div class="pfp-holder">
             <div class="pfp-circle">
               <img src="./images/pet.png" alt="Petrina Ho" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
@@ -1304,164 +1274,272 @@
           </div>
         </div>
 
-        <!-- Chronological Scrollable Circular Brand Flip Cards + Left & Right Paw Buttons -->
+        <!-- Continuous Auto-Scrolling Ticker (Marquee) of Circular Brand Flip Cards -->
         <div class="brands-zone">
           <div class="brands-zone-header">
             <span class="brands-zone-title">Brands &amp; Organisations Worked With</span>
           </div>
 
-          <div class="brands-carousel-wrap">
-            <!-- Left-Pointing Cat Paw Button -->
-            <button type="button" class="paw-scroll-btn" id="pawScrollLeftBtn" aria-label="Scroll brands left" title="Previous brands">
-              <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-                <ellipse cx="16" cy="24" rx="5.2" ry="6.8" transform="rotate(-18 16 24)" fill="#C85A3B"/>
-                <ellipse cx="26.5" cy="15.5" rx="5.2" ry="7" transform="rotate(-6 26.5 15.5)" fill="#C85A3B"/>
-                <ellipse cx="37.5" cy="15.5" rx="5.2" ry="7" transform="rotate(6 37.5 15.5)" fill="#C85A3B"/>
-                <ellipse cx="48" cy="24" rx="5.2" ry="6.8" transform="rotate(18 48 24)" fill="#C85A3B"/>
-                <path d="M32 27 C23 27, 15 35, 16 44 C16.8 50, 22 52, 27 50.5 C30 49.6, 34 49.6, 37 50.5 C42 52, 47.2 50, 48 44 C49 35, 41 27, 32 27 Z" fill="#C85A3B"/>
-                <path d="M38 39 H26 M30.5 34.5 L26 39 L30.5 43.5" stroke="#F9F8F3" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
-              </svg>
-            </button>
-
-            <div class="brands-scroll-track" id="brandsScrollTrack">
-              <!-- 1. YouTrip -->
-              <div class="brand-flip-card" tabindex="0">
-                <div class="brand-flip-inner">
-                  <div class="brand-front">
-                    <img src="./images/youtrip.png" alt="YouTrip" class="logo-wide" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
-                    <strong class="brand-fallback-text" style="display: none;">YouTrip</strong>
+          <div class="brands-marquee-viewport">
+            <div class="brands-marquee-track">
+              <!-- Group A -->
+              <div class="brands-marquee-group">
+                <!-- 1. YouTrip -->
+                <div class="brand-flip-card" tabindex="0">
+                  <div class="brand-flip-inner">
+                    <div class="brand-front">
+                      <img src="./images/youtrip.png" alt="YouTrip" class="logo-wide" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
+                      <strong class="brand-fallback-text" style="display: none;">YouTrip</strong>
+                    </div>
+                    <div class="brand-back">
+                      <strong>YouTrip</strong>
+                      <span>Fintech • Regional Paid UA</span>
+                    </div>
                   </div>
-                  <div class="brand-back">
-                    <strong>YouTrip</strong>
-                    <span>Fintech • Regional Paid UA</span>
+                </div>
+
+                <!-- 2. Shopee -->
+                <div class="brand-flip-card" tabindex="0">
+                  <div class="brand-flip-inner">
+                    <div class="brand-front">
+                      <img src="./images/Shopee-logonew.png" alt="Shopee" class="logo-wide" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
+                      <strong class="brand-fallback-text" style="display: none;">Shopee</strong>
+                    </div>
+                    <div class="brand-back">
+                      <strong>Shopee</strong>
+                      <span>E-Commerce • FMCG Growth</span>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- 3. Philips -->
+                <div class="brand-flip-card" tabindex="0">
+                  <div class="brand-flip-inner">
+                    <div class="brand-front">
+                      <img src="./images/Phillips-Logo-2008new.png" alt="Philips" class="logo-wide" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
+                      <strong class="brand-fallback-text" style="display: none;">Philips</strong>
+                    </div>
+                    <div class="brand-back">
+                      <strong>Philips</strong>
+                      <span>Consumer Electronics • QBRs</span>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- 4. Publicis Groupe -->
+                <div class="brand-flip-card" tabindex="0">
+                  <div class="brand-flip-inner">
+                    <div class="brand-front">
+                      <img src="./images/pub.png" alt="Publicis Groupe" class="logo-wide" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
+                      <strong class="brand-fallback-text" style="display: none;">Publicis</strong>
+                    </div>
+                    <div class="brand-back">
+                      <strong>Publicis</strong>
+                      <span>Media Agency • WOG Planning</span>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- 5. Gov.sg -->
+                <div class="brand-flip-card" tabindex="0">
+                  <div class="brand-flip-inner">
+                    <div class="brand-front">
+                      <img src="./images/govsg.png" alt="Gov.sg" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
+                      <strong class="brand-fallback-text" style="display: none;">Gov.sg</strong>
+                    </div>
+                    <div class="brand-back">
+                      <strong>Gov.sg</strong>
+                      <span>Public Sector • via Publicis</span>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- 6. Omnicom Media Group (OMG) -->
+                <div class="brand-flip-card" tabindex="0">
+                  <div class="brand-flip-inner">
+                    <div class="brand-front">
+                      <img src="./images/omg.png" alt="Omnicom Media Group" class="logo-wide" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
+                      <strong class="brand-fallback-text" style="display: none;">OMG</strong>
+                    </div>
+                    <div class="brand-back">
+                      <strong>OMG</strong>
+                      <span>Media Agency • Performance</span>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- 7. Apple -->
+                <div class="brand-flip-card" tabindex="0">
+                  <div class="brand-flip-inner">
+                    <div class="brand-front">
+                      <img src="./images/apple.svg" alt="Apple" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
+                      <strong class="brand-fallback-text" style="display: none;">Apple</strong>
+                    </div>
+                    <div class="brand-back">
+                      <strong>Apple</strong>
+                      <span>Consumer Tech • via OMG</span>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- 8. Scoot Airlines -->
+                <div class="brand-flip-card" tabindex="0">
+                  <div class="brand-flip-inner">
+                    <div class="brand-front">
+                      <img src="./images/scoot.png" alt="Scoot Airlines" class="logo-wide" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
+                      <strong class="brand-fallback-text" style="display: none;">Scoot</strong>
+                    </div>
+                    <div class="brand-back">
+                      <strong>Scoot</strong>
+                      <span>Aviation • OMG LEAP Pitch</span>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- 9. TryLah Labs -->
+                <div class="brand-flip-card" tabindex="0">
+                  <div class="brand-flip-inner">
+                    <div class="brand-front">
+                      <img src="./images/trylah.png" alt="TryLah Labs" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
+                      <strong class="brand-fallback-text" style="display: none;">TryLah Labs</strong>
+                    </div>
+                    <div class="brand-back">
+                      <strong>TryLah Labs</strong>
+                      <span>Fintech Startup • Lifecycle</span>
+                    </div>
                   </div>
                 </div>
               </div>
 
-              <!-- 2. Shopee -->
-              <div class="brand-flip-card" tabindex="0">
-                <div class="brand-flip-inner">
-                  <div class="brand-front">
-                    <img src="./images/Shopee-logonew.png" alt="Shopee" class="logo-wide" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
-                    <strong class="brand-fallback-text" style="display: none;">Shopee</strong>
-                  </div>
-                  <div class="brand-back">
-                    <strong>Shopee</strong>
-                    <span>E-Commerce • FMCG Growth</span>
-                  </div>
-                </div>
-              </div>
-
-              <!-- 3. Philips -->
-              <div class="brand-flip-card" tabindex="0">
-                <div class="brand-flip-inner">
-                  <div class="brand-front">
-                    <img src="./images/Phillips-Logo-2008new.png" alt="Philips" class="logo-wide" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
-                    <strong class="brand-fallback-text" style="display: none;">Philips</strong>
-                  </div>
-                  <div class="brand-back">
-                    <strong>Philips</strong>
-                    <span>Consumer Electronics • QBRs</span>
+              <!-- Group B (Seamless Duplicate for Infinite Loop) -->
+              <div class="brands-marquee-group" aria-hidden="true">
+                <!-- 1. YouTrip -->
+                <div class="brand-flip-card">
+                  <div class="brand-flip-inner">
+                    <div class="brand-front">
+                      <img src="./images/youtrip.png" alt="YouTrip" class="logo-wide" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
+                      <strong class="brand-fallback-text" style="display: none;">YouTrip</strong>
+                    </div>
+                    <div class="brand-back">
+                      <strong>YouTrip</strong>
+                      <span>Fintech • Regional Paid UA</span>
+                    </div>
                   </div>
                 </div>
-              </div>
 
-              <!-- 4. Publicis Groupe -->
-              <div class="brand-flip-card" tabindex="0">
-                <div class="brand-flip-inner">
-                  <div class="brand-front">
-                    <img src="./images/pub.png" alt="Publicis Groupe" class="logo-wide" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
-                    <strong class="brand-fallback-text" style="display: none;">Publicis</strong>
-                  </div>
-                  <div class="brand-back">
-                    <strong>Publicis</strong>
-                    <span>Media Agency • WOG Planning</span>
+                <!-- 2. Shopee -->
+                <div class="brand-flip-card">
+                  <div class="brand-flip-inner">
+                    <div class="brand-front">
+                      <img src="./images/Shopee-logonew.png" alt="Shopee" class="logo-wide" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
+                      <strong class="brand-fallback-text" style="display: none;">Shopee</strong>
+                    </div>
+                    <div class="brand-back">
+                      <strong>Shopee</strong>
+                      <span>E-Commerce • FMCG Growth</span>
+                    </div>
                   </div>
                 </div>
-              </div>
 
-              <!-- 5. Gov.sg -->
-              <div class="brand-flip-card" tabindex="0">
-                <div class="brand-flip-inner">
-                  <div class="brand-front">
-                    <img src="./images/govsg.png" alt="Gov.sg" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
-                    <strong class="brand-fallback-text" style="display: none;">Gov.sg</strong>
-                  </div>
-                  <div class="brand-back">
-                    <strong>Gov.sg</strong>
-                    <span>Public Sector • via Publicis</span>
+                <!-- 3. Philips -->
+                <div class="brand-flip-card">
+                  <div class="brand-flip-inner">
+                    <div class="brand-front">
+                      <img src="./images/Phillips-Logo-2008new.png" alt="Philips" class="logo-wide" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
+                      <strong class="brand-fallback-text" style="display: none;">Philips</strong>
+                    </div>
+                    <div class="brand-back">
+                      <strong>Philips</strong>
+                      <span>Consumer Electronics • QBRs</span>
+                    </div>
                   </div>
                 </div>
-              </div>
 
-              <!-- 6. Omnicom Media Group (OMG) -->
-              <div class="brand-flip-card" tabindex="0">
-                <div class="brand-flip-inner">
-                  <div class="brand-front">
-                    <img src="./images/omg.png" alt="Omnicom Media Group" class="logo-wide" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
-                    <strong class="brand-fallback-text" style="display: none;">OMG</strong>
-                  </div>
-                  <div class="brand-back">
-                    <strong>OMG</strong>
-                    <span>Media Agency • Performance</span>
+                <!-- 4. Publicis Groupe -->
+                <div class="brand-flip-card">
+                  <div class="brand-flip-inner">
+                    <div class="brand-front">
+                      <img src="./images/pub.png" alt="Publicis Groupe" class="logo-wide" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
+                      <strong class="brand-fallback-text" style="display: none;">Publicis</strong>
+                    </div>
+                    <div class="brand-back">
+                      <strong>Publicis</strong>
+                      <span>Media Agency • WOG Planning</span>
+                    </div>
                   </div>
                 </div>
-              </div>
 
-              <!-- 7. Apple -->
-              <div class="brand-flip-card" tabindex="0">
-                <div class="brand-flip-inner">
-                  <div class="brand-front">
-                    <img src="./images/apple.svg" alt="Apple" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
-                    <strong class="brand-fallback-text" style="display: none;">Apple</strong>
-                  </div>
-                  <div class="brand-back">
-                    <strong>Apple</strong>
-                    <span>Consumer Tech • via OMG</span>
+                <!-- 5. Gov.sg -->
+                <div class="brand-flip-card">
+                  <div class="brand-flip-inner">
+                    <div class="brand-front">
+                      <img src="./images/govsg.png" alt="Gov.sg" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
+                      <strong class="brand-fallback-text" style="display: none;">Gov.sg</strong>
+                    </div>
+                    <div class="brand-back">
+                      <strong>Gov.sg</strong>
+                      <span>Public Sector • via Publicis</span>
+                    </div>
                   </div>
                 </div>
-              </div>
 
-              <!-- 8. Scoot Airlines -->
-              <div class="brand-flip-card" tabindex="0">
-                <div class="brand-flip-inner">
-                  <div class="brand-front">
-                    <img src="./images/scoot.png" alt="Scoot Airlines" class="logo-wide" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
-                    <strong class="brand-fallback-text" style="display: none;">Scoot</strong>
-                  </div>
-                  <div class="brand-back">
-                    <strong>Scoot</strong>
-                    <span>Aviation • OMG LEAP Pitch</span>
+                <!-- 6. Omnicom Media Group (OMG) -->
+                <div class="brand-flip-card">
+                  <div class="brand-flip-inner">
+                    <div class="brand-front">
+                      <img src="./images/omg.png" alt="Omnicom Media Group" class="logo-wide" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
+                      <strong class="brand-fallback-text" style="display: none;">OMG</strong>
+                    </div>
+                    <div class="brand-back">
+                      <strong>OMG</strong>
+                      <span>Media Agency • Performance</span>
+                    </div>
                   </div>
                 </div>
-              </div>
 
-              <!-- 9. TryLah Labs -->
-              <div class="brand-flip-card" tabindex="0">
-                <div class="brand-flip-inner">
-                  <div class="brand-front">
-                    <img src="./images/trylah.png" alt="TryLah Labs" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
-                    <strong class="brand-fallback-text" style="display: none;">TryLah Labs</strong>
+                <!-- 7. Apple -->
+                <div class="brand-flip-card">
+                  <div class="brand-flip-inner">
+                    <div class="brand-front">
+                      <img src="./images/apple.svg" alt="Apple" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
+                      <strong class="brand-fallback-text" style="display: none;">Apple</strong>
+                    </div>
+                    <div class="brand-back">
+                      <strong>Apple</strong>
+                      <span>Consumer Tech • via OMG</span>
+                    </div>
                   </div>
-                  <div class="brand-back">
-                    <strong>TryLah Labs</strong>
-                    <span>Fintech Startup • Lifecycle</span>
+                </div>
+
+                <!-- 8. Scoot Airlines -->
+                <div class="brand-flip-card">
+                  <div class="brand-flip-inner">
+                    <div class="brand-front">
+                      <img src="./images/scoot.png" alt="Scoot Airlines" class="logo-wide" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
+                      <strong class="brand-fallback-text" style="display: none;">Scoot</strong>
+                    </div>
+                    <div class="brand-back">
+                      <strong>Scoot</strong>
+                      <span>Aviation • OMG LEAP Pitch</span>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- 9. TryLah Labs -->
+                <div class="brand-flip-card">
+                  <div class="brand-flip-inner">
+                    <div class="brand-front">
+                      <img src="./images/trylah.png" alt="TryLah Labs" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
+                      <strong class="brand-fallback-text" style="display: none;">TryLah Labs</strong>
+                    </div>
+                    <div class="brand-back">
+                      <strong>TryLah Labs</strong>
+                      <span>Fintech Startup • Lifecycle</span>
+                    </div>
                   </div>
                 </div>
               </div>
             </div>
-
-            <!-- Right-Pointing Cat Paw Button -->
-            <button type="button" class="paw-scroll-btn" id="pawScrollRightBtn" aria-label="Scroll brands right" title="Next brands">
-              <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-                <ellipse cx="16" cy="24" rx="5.2" ry="6.8" transform="rotate(-18 16 24)" fill="#C85A3B"/>
-                <ellipse cx="26.5" cy="15.5" rx="5.2" ry="7" transform="rotate(-6 26.5 15.5)" fill="#C85A3B"/>
-                <ellipse cx="37.5" cy="15.5" rx="5.2" ry="7" transform="rotate(6 37.5 15.5)" fill="#C85A3B"/>
-                <ellipse cx="48" cy="24" rx="5.2" ry="6.8" transform="rotate(18 48 24)" fill="#C85A3B"/>
-                <path d="M32 27 C23 27, 15 35, 16 44 C16.8 50, 22 52, 27 50.5 C30 49.6, 34 49.6, 37 50.5 C42 52, 47.2 50, 48 44 C49 35, 41 27, 32 27 Z" fill="#C85A3B"/>
-                <path d="M26 39 H38 M33.5 34.5 L38 39 L33.5 43.5" stroke="#F9F8F3" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
-              </svg>
-            </button>
           </div>
         </div>
       </section>
@@ -1471,7 +1549,7 @@
            ========================================================= -->
       <section id="impact" class="sheet-section sec-impact reveal">
         <div class="section-header-row">
-          <h2 class="section-title">Core Impact</h2>
+          <h2 class="section-title">Core Impact <span class="title-emoji" aria-hidden="true">📈</span></h2>
         </div>
 
         <div class="impact-grid">
@@ -1499,7 +1577,7 @@
            ========================================================= -->
       <section id="experience" class="sheet-section sec-experience reveal">
         <div class="section-header-row">
-          <h2 class="section-title">Experience &amp; Case Studies</h2>
+          <h2 class="section-title">Experience &amp; Case Studies <span class="title-emoji" aria-hidden="true">💼</span></h2>
           <div class="filter-bar" role="tablist" aria-label="Filter experience">
             <button class="filter-btn active" data-filter="work" role="tab" aria-selected="true">Roles</button>
             <button class="filter-btn" data-filter="edu" role="tab" aria-selected="false">Education</button>
@@ -1672,19 +1750,23 @@
       </section>
 
       <!-- =========================================================
-           04. CONTACT FOOTER
+           04. CONTACT FOOTER (UNIFORM BOXED BUTTONS, EMAIL HIDDEN)
            ========================================================= -->
       <footer id="contact" class="sheet-section sec-contact reveal">
         <div class="contact-eyebrow">Get in Touch</div>
-        <h2>Let’s talk growth, campaigns, or new opportunities.</h2>
+        <h2>Let’s talk growth, campaigns, or new opportunities. <span class="title-emoji" aria-hidden="true">💬</span></h2>
         <p>Based in Singapore. Reach out directly for growth marketing, user acquisition, or media strategy roles.</p>
 
         <div class="contact-row">
-          <button type="button" class="btn-dark" id="copyEmailBtn" data-email="petrinah38@gmail.com">
-            petrinah38@gmail.com <span class="copy-icon">📋</span>
+          <button type="button" class="contact-box-btn" id="copyEmailBtn" data-email="petrinah38@gmail.com">
+            Email <span aria-hidden="true">✉️</span>
           </button>
-          <a href="./Petrina_Resume_2026.pdf" target="_blank" rel="noopener" class="btn-outline">Resume (PDF) ↗</a>
-          <a href="https://www.linkedin.com/in/petrina-ho" target="_blank" rel="noopener" class="contact-link">LinkedIn ↗</a>
+          <a href="./Petrina_Resume_2026.pdf" target="_blank" rel="noopener" class="contact-box-btn">
+            Resume ↗
+          </a>
+          <a href="https://www.linkedin.com/in/petrina-ho" target="_blank" rel="noopener" class="contact-box-btn">
+            LinkedIn ↗
+          </a>
         </div>
       </footer>
 
@@ -1693,7 +1775,7 @@
   </div>
 
   <!-- COPY TOAST NOTIFICATION -->
-  <div class="toast" id="copyToast" role="status" aria-live="polite">Copied petrinah38@gmail.com!</div>
+  <div class="toast" id="copyToast" role="status" aria-live="polite">Copied email to clipboard!</div>
 
   <!-- CASE STUDY MODALS -->
   <div class="modal-backdrop" id="modalBackdrop" aria-hidden="true">
@@ -1895,31 +1977,7 @@
         });
       }
 
-      /* 3. Left & Right Paw Buttons for Brand Logos Track */
-      const brandsScrollTrack = document.getElementById('brandsScrollTrack');
-      const pawScrollLeftBtn = document.getElementById('pawScrollLeftBtn');
-      const pawScrollRightBtn = document.getElementById('pawScrollRightBtn');
-
-      if (brandsScrollTrack && pawScrollLeftBtn && pawScrollRightBtn) {
-        pawScrollLeftBtn.addEventListener('click', () => {
-          if (brandsScrollTrack.scrollLeft <= 10) {
-            brandsScrollTrack.scrollTo({ left: brandsScrollTrack.scrollWidth, behavior: 'smooth' });
-          } else {
-            brandsScrollTrack.scrollBy({ left: -310, behavior: 'smooth' });
-          }
-        });
-
-        pawScrollRightBtn.addEventListener('click', () => {
-          const maxScroll = brandsScrollTrack.scrollWidth - brandsScrollTrack.clientWidth;
-          if (brandsScrollTrack.scrollLeft >= maxScroll - 10) {
-            brandsScrollTrack.scrollTo({ left: 0, behavior: 'smooth' });
-          } else {
-            brandsScrollTrack.scrollBy({ left: 310, behavior: 'smooth' });
-          }
-        });
-      }
-
-      /* 4. IntersectionObserver Scroll Reveal */
+      /* 3. IntersectionObserver Scroll Reveal */
       const reveals = document.querySelectorAll('.reveal');
       if ('IntersectionObserver' in window) {
         const observer = new IntersectionObserver(
@@ -1938,7 +1996,7 @@
         reveals.forEach(el => el.classList.add('is-visible'));
       }
 
-      /* 5. Case Study Modals */
+      /* 4. Case Study Modals */
       const backdrop = document.getElementById('modalBackdrop');
       const clickableCards = document.querySelectorAll('.exp-card.clickable[data-modal]');
       const dialogs = document.querySelectorAll('.modal-dialog');
@@ -1992,7 +2050,7 @@
         if (e.key === 'Escape') closeModal();
       });
 
-      /* 6. Filterable Roles, Education & Certs Cards */
+      /* 5. Filterable Roles, Education & Certs Cards */
       const filterBtns = document.querySelectorAll('.filter-btn');
       const expCards = document.querySelectorAll('.exp-card[data-category]');
 
@@ -2013,7 +2071,7 @@
         });
       });
 
-      /* 7. One-Click Email Copy with Toast */
+      /* 6. One-Click Email Copy with Toast */
       const copyEmailBtn = document.getElementById('copyEmailBtn');
       const copyToast = document.getElementById('copyToast');
       let toastTimeout;
