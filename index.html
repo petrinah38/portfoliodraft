@@ -1,5 +1,29 @@
+Your portfolio is looking great! I've checked your GitHub `images/` folder (`Shopee-logonew.png` and `Phillips-Logo-2008new.png` are both right there) and applied every single one of those polish notes directly to your original binder layout:
+
+1. **Updated Shopee & Philips filenames:** Swapped to `./images/Shopee-logonew.png` and `./images/Phillips-Logo-2008new.png`.
+2. **Bigger, bolder logos & centred profile photo:**
+* Enlarged all logos inside the circular cards (`max-width: 84%; max-height: 70%;` plus subtle scaling for wider wordmarks like Publicis and YouTrip so none look tiny).
+* Zoomed and centred your profile photo (`object-position: center 22%; transform: scale(1.22);`) so you are properly framed in the middle of the circle.
+
+
+3. **British English throughout:** Fixed `Organisations` and updated all copy to British spelling (`optimised`, `optimising`, `optimisation`, `conceptualise`, `anonymised`, `sanitised`, `centre`, `programme`, `behaviour`).
+4. **Smart Directional Cat-Paw Button (Bottom-Left):**
+* Keeps the clean paw shape (**no circle, no outline**).
+* Shows an **up arrow** when scrolling down (clicking scrolls to the top), and automatically flips to a **down arrow** when you scroll back up (clicking scrolls down to the Contact section).
+
+
+5. **Logo Carousel Upgrade:**
+* Removed the *"Scroll & hover to flip →"* text and hid the default grey scrollbar.
+* Added a cute **terracotta cat-paw right-arrow button** on the right side of the logo row so visitors can click to scroll smoothly through the brands.
+* Added a **hover pop-up lift & zoom (`scale(1.09) translateY(-4px)`)** on top of the 3D flip so the circle pops forward cleanly while flipping.
+
+
+
+Copy and paste the complete updated `index.html` below into your repository and click **Commit changes**:
+
+```html
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en-GB">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -87,14 +111,14 @@
     }
 
     /* =========================================================
-       CUTE CAT-PAW "BACK TO TOP" BUTTON (PAW ONLY — NO CIRCLE/OUTLINE)
+       CUTE CAT-PAW DIRECTIONAL BUTTON (PAW ONLY — NO CIRCLE/OUTLINE)
        ========================================================= */
     .paw-top-btn {
       position: fixed;
       bottom: 24px;
       left: 24px;
-      width: 44px;
-      height: 44px;
+      width: 48px;
+      height: 48px;
       border-radius: 0;
       background: transparent;
       border: none;
@@ -119,7 +143,7 @@
     }
 
     .paw-top-btn:hover {
-      transform: translateY(-4px) scale(1.08);
+      transform: translateY(-4px) scale(1.1);
     }
 
     .paw-top-btn:focus {
@@ -127,9 +151,18 @@
     }
 
     .paw-top-btn svg {
-      width: 38px;
-      height: 38px;
+      width: 42px;
+      height: 42px;
       display: block;
+    }
+
+    .paw-arrow-group {
+      transform-origin: 32px 39px;
+      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .paw-top-btn.scroll-down .paw-arrow-group {
+      transform: rotate(180deg);
     }
 
     /* =========================================================
@@ -349,17 +382,17 @@
       transform: translateY(-1px);
     }
 
-    /* LinkedIn Profile Photo Frame + Hibiscus Sticker */
+    /* Profile Photo Frame (Centred & Zoomed to Fill Circle) + Hibiscus Sticker */
     .pfp-holder {
       position: relative;
-      width: 158px;
-      height: 158px;
+      width: 164px;
+      height: 164px;
       flex-shrink: 0;
     }
 
     .pfp-circle {
-      width: 148px;
-      height: 148px;
+      width: 156px;
+      height: 156px;
       border-radius: 50%;
       background: var(--sec-sage);
       border: 4px solid #FFFFFF;
@@ -375,6 +408,8 @@
       width: 100%;
       height: 100%;
       object-fit: cover;
+      object-position: center 22%;
+      transform: scale(1.24);
       display: block;
     }
 
@@ -406,7 +441,7 @@
     }
 
     /* =========================================================
-       SCROLLABLE CIRCULAR BRAND FLIP CARDS (MATCHES PROFILE CIRCLE)
+       SCROLLABLE CIRCULAR BRAND FLIP CARDS + RIGHT-PAW SCROLL BUTTON
        ========================================================= */
     .brands-zone {
       margin-top: 38px;
@@ -418,9 +453,7 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 14px;
+      margin-bottom: 12px;
     }
 
     .brands-zone-title {
@@ -431,41 +464,72 @@
       color: var(--terracotta);
     }
 
-    .brands-zone-hint {
-      font-size: 0.78rem;
-      color: var(--muted);
-      font-style: italic;
+    .brands-carousel-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      position: relative;
     }
 
     .brands-scroll-track {
       display: flex;
       gap: 16px;
       overflow-x: auto;
-      padding: 6px 4px 14px;
+      padding: 14px 8px 18px;
       scroll-snap-type: x mandatory;
       -webkit-overflow-scrolling: touch;
+      scrollbar-width: none; /* Firefox */
+      -ms-overflow-style: none; /* IE/Edge */
+      flex: 1;
     }
 
     .brands-scroll-track::-webkit-scrollbar {
-      height: 6px;
+      display: none; /* Chrome/Safari */
     }
 
-    .brands-scroll-track::-webkit-scrollbar-track {
-      background: var(--sec-sage);
-      border-radius: 99px;
+    /* Right-Pointing Cat Paw Scroll Button */
+    .paw-scroll-right-btn {
+      flex-shrink: 0;
+      background: transparent;
+      border: none;
+      outline: none;
+      padding: 4px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
-    .brands-scroll-track::-webkit-scrollbar-thumb {
-      background: rgba(34, 43, 35, 0.22);
-      border-radius: 99px;
+    .paw-scroll-right-btn:hover {
+      transform: translateX(4px) scale(1.1);
+    }
+
+    .paw-scroll-right-btn:focus {
+      outline: none;
+    }
+
+    .paw-scroll-right-btn svg {
+      width: 40px;
+      height: 40px;
+      display: block;
     }
 
     .brand-flip-card {
-      flex: 0 0 134px;
-      height: 134px;
+      flex: 0 0 138px;
+      height: 138px;
       perspective: 1000px;
       scroll-snap-align: start;
       cursor: pointer;
+      transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1), z-index 0s;
+      z-index: 1;
+    }
+
+    /* Pop-up & zoom in when hovered */
+    .brand-flip-card:hover,
+    .brand-flip-card:focus-within {
+      transform: scale(1.11) translateY(-5px);
+      z-index: 15;
     }
 
     .brand-flip-inner {
@@ -492,11 +556,12 @@
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      padding: 16px;
+      padding: 12px;
       text-align: center;
+      overflow: hidden;
     }
 
-    /* Front: Logo Only (Follows Profile Circle Style) */
+    /* Front: Bigger Logo Filling Circle */
     .brand-front {
       background: #FFFFFF;
       border: 4px solid #FFFFFF;
@@ -504,15 +569,22 @@
     }
 
     .brand-front img {
-      max-width: 74%;
-      max-height: 58%;
+      width: 84%;
+      height: 70%;
       object-fit: contain;
       display: block;
     }
 
+    /* Extra scale boost for wide/horizontal logos so they fill the circle nicely */
+    .brand-front img.logo-wide {
+      width: 90%;
+      height: 76%;
+      transform: scale(1.14);
+    }
+
     .brand-fallback-text {
       font-family: 'Instrument Serif', Georgia, serif;
-      font-size: 1.2rem;
+      font-size: 1.25rem;
       color: var(--ink);
       line-height: 1.1;
     }
@@ -523,12 +595,13 @@
       background: var(--ink);
       color: var(--sheet-cream);
       border: 4px solid #FFFFFF;
-      box-shadow: 0 10px 24px rgba(34, 43, 35, 0.18);
+      box-shadow: 0 14px 30px rgba(34, 43, 35, 0.24);
+      padding: 14px;
     }
 
     .brand-back strong {
       font-family: 'Instrument Serif', Georgia, serif;
-      font-size: 1.15rem;
+      font-size: 1.2rem;
       font-weight: 400;
       line-height: 1.1;
       color: #FFFFFF;
@@ -536,8 +609,8 @@
     }
 
     .brand-back span {
-      font-size: 0.71rem;
-      line-height: 1.25;
+      font-size: 0.72rem;
+      line-height: 1.26;
       color: #D9E2CE;
       font-weight: 500;
     }
@@ -1092,7 +1165,7 @@
       .sheet-section { padding: 28px 18px 34px; }
       .hero-grid, .exp-cards-grid { grid-template-columns: 1fr; }
       .pfp-holder { margin: 8px auto 0; }
-      .paw-top-btn { bottom: 16px; left: 16px; width: 40px; height: 40px; }
+      .paw-top-btn { bottom: 16px; left: 16px; width: 42px; height: 42px; }
     }
   </style>
 </head>
@@ -1115,7 +1188,7 @@
     <path d="M118 72 Q142 66 136 44 Q118 54 118 72 Z" stroke="#4D5C4E" stroke-width="1.2" fill="none"/>
   </svg>
 
-  <!-- CUTE CAT-PAW "BACK TO TOP" BUTTON (PAW SHAPE ONLY — NO CIRCLE, NO OUTLINE, NO ARROW) -->
+  <!-- CUTE CAT-PAW DIRECTIONAL BUTTON (UP ARROW WHEN SCROLLING DOWN, FLIPS TO DOWN ARROW WHEN SCROLLING BACK UP) -->
   <button type="button" class="paw-top-btn" id="pawTopBtn" aria-label="Scroll back to top" title="Back to top">
     <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
       <ellipse cx="16" cy="24" rx="5.2" ry="6.8" transform="rotate(-18 16 24)" fill="#C85A3B"/>
@@ -1123,6 +1196,9 @@
       <ellipse cx="37.5" cy="15.5" rx="5.2" ry="7" transform="rotate(6 37.5 15.5)" fill="#C85A3B"/>
       <ellipse cx="48" cy="24" rx="5.2" ry="6.8" transform="rotate(18 48 24)" fill="#C85A3B"/>
       <path d="M32 27 C23 27, 15 35, 16 44 C16.8 50, 22 52, 27 50.5 C30 49.6, 34 49.6, 37 50.5 C42 52, 47.2 50, 48 44 C49 35, 41 27, 32 27 Z" fill="#C85A3B"/>
+      <g class="paw-arrow-group">
+        <path d="M32 45 V33 M27.5 37.5 L32 33 L36.5 37.5" stroke="#F9F8F3" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+      </g>
     </svg>
   </button>
 
@@ -1237,11 +1313,11 @@
           <div>
             <h1>Growth Marketing <span class="pipe">|</span> Media Buying &amp; Planning <span class="pipe">|</span> Analytics</h1>
             <p class="hero-sub">
-              Performance &amp; Growth Marketer scaling multi-market paid acquisition across <strong>Meta, TikTok, and Google</strong>. Experienced in campaign pacing, <strong>AppsFlyer</strong> attribution, CRM support, and creative optimization across fintech and e-commerce (<strong>YouTrip, Shopee, OMG, Publicis</strong>).
+              Performance &amp; Growth Marketer scaling multi-market paid acquisition across <strong>Meta, TikTok, and Google</strong>. Experienced in campaign pacing, <strong>AppsFlyer</strong> attribution, CRM support, and creative optimisation across fintech and e-commerce (<strong>YouTrip, Shopee, OMG, Publicis</strong>).
             </p>
           </div>
 
-          <!-- LinkedIn Profile Photo Frame + Hibiscus Sticker -->
+          <!-- Profile Photo Frame + Hibiscus Sticker -->
           <div class="pfp-holder">
             <div class="pfp-circle">
               <img src="./images/pet.png" alt="Petrina Ho" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
@@ -1266,139 +1342,152 @@
           </div>
         </div>
 
-        <!-- Scrollable Circular Brand Flip Cards (Logos Only on Front, Descriptions on Hover Flip) -->
+        <!-- Scrollable Circular Brand Flip Cards + Right-Arrow Paw Button -->
         <div class="brands-zone">
           <div class="brands-zone-header">
-            <span class="brands-zone-title">Brands &amp; Organizations Worked With</span>
-            <span class="brands-zone-hint">Scroll &amp; hover to flip →</span>
+            <span class="brands-zone-title">Brands &amp; Organisations Worked With</span>
           </div>
 
-          <div class="brands-scroll-track">
-            <!-- 1. YouTrip -->
-            <div class="brand-flip-card" tabindex="0">
-              <div class="brand-flip-inner">
-                <div class="brand-front">
-                  <img src="./images/youtrip.png" alt="YouTrip" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
-                  <strong class="brand-fallback-text" style="display: none;">YouTrip</strong>
+          <div class="brands-carousel-wrap">
+            <div class="brands-scroll-track" id="brandsScrollTrack">
+              <!-- 1. YouTrip -->
+              <div class="brand-flip-card" tabindex="0">
+                <div class="brand-flip-inner">
+                  <div class="brand-front">
+                    <img src="./images/youtrip.png" alt="YouTrip" class="logo-wide" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
+                    <strong class="brand-fallback-text" style="display: none;">YouTrip</strong>
+                  </div>
+                  <div class="brand-back">
+                    <strong>YouTrip</strong>
+                    <span>Fintech • Regional Paid UA</span>
+                  </div>
                 </div>
-                <div class="brand-back">
-                  <strong>YouTrip</strong>
-                  <span>Fintech • Regional Paid UA</span>
+              </div>
+
+              <!-- 2. Shopee -->
+              <div class="brand-flip-card" tabindex="0">
+                <div class="brand-flip-inner">
+                  <div class="brand-front">
+                    <img src="./images/Shopee-logonew.png" alt="Shopee" class="logo-wide" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
+                    <strong class="brand-fallback-text" style="display: none;">Shopee</strong>
+                  </div>
+                  <div class="brand-back">
+                    <strong>Shopee</strong>
+                    <span>E-Commerce • FMCG Growth</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- 3. Omnicom Media Group (OMG) -->
+              <div class="brand-flip-card" tabindex="0">
+                <div class="brand-flip-inner">
+                  <div class="brand-front">
+                    <img src="./images/omg.png" alt="Omnicom Media Group" class="logo-wide" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
+                    <strong class="brand-fallback-text" style="display: none;">OMG</strong>
+                  </div>
+                  <div class="brand-back">
+                    <strong>OMG</strong>
+                    <span>Media Agency • Performance</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- 4. Publicis Groupe -->
+              <div class="brand-flip-card" tabindex="0">
+                <div class="brand-flip-inner">
+                  <div class="brand-front">
+                    <img src="./images/pub.png" alt="Publicis Groupe" class="logo-wide" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
+                    <strong class="brand-fallback-text" style="display: none;">Publicis</strong>
+                  </div>
+                  <div class="brand-back">
+                    <strong>Publicis</strong>
+                    <span>Media Agency • WOG Planning</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- 5. Apple -->
+              <div class="brand-flip-card" tabindex="0">
+                <div class="brand-flip-inner">
+                  <div class="brand-front">
+                    <img src="./images/apple.svg" alt="Apple" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
+                    <strong class="brand-fallback-text" style="display: none;">Apple</strong>
+                  </div>
+                  <div class="brand-back">
+                    <strong>Apple</strong>
+                    <span>Consumer Tech • via OMG</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- 6. Gov.sg -->
+              <div class="brand-flip-card" tabindex="0">
+                <div class="brand-flip-inner">
+                  <div class="brand-front">
+                    <img src="./images/govsg.png" alt="Gov.sg" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
+                    <strong class="brand-fallback-text" style="display: none;">Gov.sg</strong>
+                  </div>
+                  <div class="brand-back">
+                    <strong>Gov.sg</strong>
+                    <span>Public Sector • via Publicis</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- 7. Philips -->
+              <div class="brand-flip-card" tabindex="0">
+                <div class="brand-flip-inner">
+                  <div class="brand-front">
+                    <img src="./images/Phillips-Logo-2008new.png" alt="Philips" class="logo-wide" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
+                    <strong class="brand-fallback-text" style="display: none;">Philips</strong>
+                  </div>
+                  <div class="brand-back">
+                    <strong>Philips</strong>
+                    <span>Consumer Electronics • QBRs</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- 8. Scoot Airlines -->
+              <div class="brand-flip-card" tabindex="0">
+                <div class="brand-flip-inner">
+                  <div class="brand-front">
+                    <img src="./images/scoot.png" alt="Scoot Airlines" class="logo-wide" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
+                    <strong class="brand-fallback-text" style="display: none;">Scoot</strong>
+                  </div>
+                  <div class="brand-back">
+                    <strong>Scoot</strong>
+                    <span>Aviation • OMG LEAP Pitch</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- 9. TryLah Labs -->
+              <div class="brand-flip-card" tabindex="0">
+                <div class="brand-flip-inner">
+                  <div class="brand-front">
+                    <img src="./images/trylah.png" alt="TryLah Labs" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
+                    <strong class="brand-fallback-text" style="display: none;">TryLah Labs</strong>
+                  </div>
+                  <div class="brand-back">
+                    <strong>TryLah Labs</strong>
+                    <span>Fintech Startup • Lifecycle</span>
+                  </div>
                 </div>
               </div>
             </div>
 
-            <!-- 2. Shopee -->
-            <div class="brand-flip-card" tabindex="0">
-              <div class="brand-flip-inner">
-                <div class="brand-front">
-                  <img src="./images/Shopee.png" alt="Shopee" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
-                  <strong class="brand-fallback-text" style="display: none;">Shopee</strong>
-                </div>
-                <div class="brand-back">
-                  <strong>Shopee</strong>
-                  <span>E-Commerce • FMCG Growth</span>
-                </div>
-              </div>
-            </div>
-
-            <!-- 3. Omnicom Media Group (OMG) -->
-            <div class="brand-flip-card" tabindex="0">
-              <div class="brand-flip-inner">
-                <div class="brand-front">
-                  <img src="./images/omg.png" alt="Omnicom Media Group" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
-                  <strong class="brand-fallback-text" style="display: none;">OMG</strong>
-                </div>
-                <div class="brand-back">
-                  <strong>OMG</strong>
-                  <span>Media Agency • Performance</span>
-                </div>
-              </div>
-            </div>
-
-            <!-- 4. Publicis Groupe -->
-            <div class="brand-flip-card" tabindex="0">
-              <div class="brand-flip-inner">
-                <div class="brand-front">
-                  <img src="./images/pub.png" alt="Publicis Groupe" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
-                  <strong class="brand-fallback-text" style="display: none;">Publicis</strong>
-                </div>
-                <div class="brand-back">
-                  <strong>Publicis</strong>
-                  <span>Media Agency • WOG Planning</span>
-                </div>
-              </div>
-            </div>
-
-            <!-- 5. Apple -->
-            <div class="brand-flip-card" tabindex="0">
-              <div class="brand-flip-inner">
-                <div class="brand-front">
-                  <img src="./images/apple.svg" alt="Apple" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
-                  <strong class="brand-fallback-text" style="display: none;">Apple</strong>
-                </div>
-                <div class="brand-back">
-                  <strong>Apple</strong>
-                  <span>Consumer Tech • via OMG</span>
-                </div>
-              </div>
-            </div>
-
-            <!-- 6. Gov.sg -->
-            <div class="brand-flip-card" tabindex="0">
-              <div class="brand-flip-inner">
-                <div class="brand-front">
-                  <img src="./images/govsg.png" alt="Gov.sg" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
-                  <strong class="brand-fallback-text" style="display: none;">Gov.sg</strong>
-                </div>
-                <div class="brand-back">
-                  <strong>Gov.sg</strong>
-                  <span>Public Sector • via Publicis</span>
-                </div>
-              </div>
-            </div>
-
-            <!-- 7. Philips -->
-            <div class="brand-flip-card" tabindex="0">
-              <div class="brand-flip-inner">
-                <div class="brand-front">
-                  <img src="./images/philips.png" alt="Philips" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
-                  <strong class="brand-fallback-text" style="display: none;">Philips</strong>
-                </div>
-                <div class="brand-back">
-                  <strong>Philips</strong>
-                  <span>Consumer Electronics • QBRs</span>
-                </div>
-              </div>
-            </div>
-
-            <!-- 8. Scoot Airlines -->
-            <div class="brand-flip-card" tabindex="0">
-              <div class="brand-flip-inner">
-                <div class="brand-front">
-                  <img src="./images/scoot.png" alt="Scoot Airlines" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
-                  <strong class="brand-fallback-text" style="display: none;">Scoot</strong>
-                </div>
-                <div class="brand-back">
-                  <strong>Scoot</strong>
-                  <span>Aviation • OMG LEAP Pitch</span>
-                </div>
-              </div>
-            </div>
-
-            <!-- 9. TryLah Labs -->
-            <div class="brand-flip-card" tabindex="0">
-              <div class="brand-flip-inner">
-                <div class="brand-front">
-                  <img src="./images/trylah.png" alt="TryLah Labs" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
-                  <strong class="brand-fallback-text" style="display: none;">TryLah Labs</strong>
-                </div>
-                <div class="brand-back">
-                  <strong>TryLah Labs</strong>
-                  <span>Fintech Startup • Lifecycle</span>
-                </div>
-              </div>
-            </div>
+            <!-- Right-Pointing Cat Paw Button (Replaces Scrollbar) -->
+            <button type="button" class="paw-scroll-right-btn" id="pawScrollRightBtn" aria-label="Scroll brands right" title="See more brands">
+              <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <ellipse cx="16" cy="24" rx="5.2" ry="6.8" transform="rotate(-18 16 24)" fill="#C85A3B"/>
+                <ellipse cx="26.5" cy="15.5" rx="5.2" ry="7" transform="rotate(-6 26.5 15.5)" fill="#C85A3B"/>
+                <ellipse cx="37.5" cy="15.5" rx="5.2" ry="7" transform="rotate(6 37.5 15.5)" fill="#C85A3B"/>
+                <ellipse cx="48" cy="24" rx="5.2" ry="6.8" transform="rotate(18 48 24)" fill="#C85A3B"/>
+                <path d="M32 27 C23 27, 15 35, 16 44 C16.8 50, 22 52, 27 50.5 C30 49.6, 34 49.6, 37 50.5 C42 52, 47.2 50, 48 44 C49 35, 41 27, 32 27 Z" fill="#C85A3B"/>
+                <path d="M26 39 H38 M33.5 34.5 L38 39 L33.5 43.5" stroke="#F9F8F3" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </button>
           </div>
         </div>
       </section>
@@ -1422,7 +1511,7 @@
           </article>
           <article class="impact-card">
             <h3>4 Markets</h3>
-            <p>Launched &amp; optimized campaigns across SG, TH, AU &amp; MY <span>(YouTrip)</span></p>
+            <p>Launched &amp; optimised campaigns across SG, TH, AU &amp; MY <span>(YouTrip)</span></p>
           </article>
           <article class="impact-card">
             <h3>60+ Brands</h3>
@@ -1627,12 +1716,12 @@
         </div>
         <div class="modal-block">
           <h4>Execution</h4>
-          <p>Built and scaled campaigns across Meta, Google, TikTok, and ASA with optimized bid strategies and placement exclusions; managed regional KOL boosting &amp; Spark Ads pipelines; audited AppsFlyer deep links/events and OneSignal CRM segments; monitored daily KYC pacing up to $5k/day and launched pilot tests on ChatGPT Ads.</p>
+          <p>Built and scaled campaigns across Meta, Google, TikTok, and ASA with optimised bid strategies and placement exclusions; managed regional KOL boosting &amp; Spark Ads pipelines; audited AppsFlyer deep links/events and OneSignal CRM segments; monitored daily KYC pacing up to $5k/day and launched pilot tests on ChatGPT Ads.</p>
         </div>
         <div class="mockup-slot">
           <div class="mockup-bar"><span></span><span></span><span></span></div>
           <div class="mockup-inner">
-            <strong>Regional Campaign &amp; Creative Testing Framework (Sanitized View)</strong>
+            <strong>Regional Campaign &amp; Creative Testing Framework (Sanitised View)</strong>
             <div class="mockup-diagram">
               <span>Market Layer (SG / TH / AU / MY)</span> → <span>Channel Split (Meta • TikTok • ASA • Google)</span> → <span>KOL Spark Ads + MMP KYC Postback</span>
             </div>
@@ -1659,7 +1748,7 @@
         </div>
         <div class="modal-block">
           <h4>Challenge</h4>
-          <p>Synthesize high-volume marketplace spend and inventory data into actionable growth insights for major FMCG partners.</p>
+          <p>Synthesise high-volume marketplace spend and inventory data into actionable growth insights for major FMCG partners.</p>
         </div>
         <div class="modal-block">
           <h4>Execution</h4>
@@ -1668,7 +1757,7 @@
         <div class="mockup-slot">
           <div class="mockup-bar"><span></span><span></span><span></span></div>
           <div class="mockup-inner">
-            <strong>FMCG QBR Performance Deck Architecture (Anonymized Slide)</strong>
+            <strong>FMCG QBR Performance Deck Architecture (Anonymised Slide)</strong>
             <div class="mockup-diagram">
               <span>60+ Brand Spend &amp; Stock Hygiene</span> → <span>AMS vs. GMV Efficiency Matrix</span> → <span>Philips Commercial Reallocation Deck</span>
             </div>
@@ -1691,16 +1780,16 @@
           <span class="tag">X Ads</span>
           <span class="tag">TikTok Ads</span>
           <span class="tag">Power BI</span>
-          <span class="tag">Media Optimization</span>
+          <span class="tag">Media Optimisation</span>
           <span class="tag">OMG LEAP</span>
         </div>
         <div class="modal-block">
           <h4>Challenge</h4>
-          <p>Execute high-precision social campaigns under strict global brand standards while optimizing placement efficiency.</p>
+          <p>Execute high-precision social campaigns under strict global brand standards while optimising placement efficiency.</p>
         </div>
         <div class="modal-block">
           <h4>Execution</h4>
-          <p>Led paid social campaigns on X and TikTok for Apple; oversaw campaign budget pacing, built Power BI reporting dashboards, and ran sitelist evaluations; selected for the OMG LEAP Programme to conceptualize and pitch a marketing campaign for Scoot Airlines.</p>
+          <p>Led paid social campaigns on X and TikTok for Apple; oversaw campaign budget pacing, built Power BI reporting dashboards, and ran sitelist evaluations; selected for the OMG LEAP Programme to conceptualise and pitch a marketing campaign for Scoot Airlines.</p>
         </div>
         <div class="mockup-slot">
           <div class="mockup-bar"><span></span><span></span><span></span></div>
@@ -1759,22 +1848,64 @@
         });
       });
 
-      /* 2. Cute Cat-Paw Back-to-Top Button */
+      /* 2. Smart Cat-Paw Directional Button (Up arrow when scrolling down, flips to Down arrow when scrolling up) */
       const pawTopBtn = document.getElementById('pawTopBtn');
       if (pawTopBtn) {
-        const togglePawBtn = () => {
-          pawTopBtn.classList.toggle('visible', window.scrollY > 280);
+        let lastScrollY = window.scrollY;
+        let scrollDirection = 'down'; // 'down' => show Up arrow; 'up' => show Down arrow
+
+        const handlePawScroll = () => {
+          const currentY = window.scrollY;
+          const isVisible = currentY > 220;
+          pawTopBtn.classList.toggle('visible', isVisible);
+
+          if (Math.abs(currentY - lastScrollY) > 8) {
+            if (currentY < lastScrollY && currentY > 220) {
+              // User is scrolling back UP -> flip paw arrow to point DOWN
+              scrollDirection = 'up';
+              pawTopBtn.classList.add('scroll-down');
+              pawTopBtn.setAttribute('aria-label', 'Scroll to bottom');
+              pawTopBtn.setAttribute('title', 'Jump to bottom');
+            } else if (currentY > lastScrollY) {
+              // User is scrolling DOWN -> point paw arrow UP
+              scrollDirection = 'down';
+              pawTopBtn.classList.remove('scroll-down');
+              pawTopBtn.setAttribute('aria-label', 'Scroll back to top');
+              pawTopBtn.setAttribute('title', 'Back to top');
+            }
+            lastScrollY = currentY;
+          }
         };
-        window.addEventListener('scroll', togglePawBtn, { passive: true });
-        togglePawBtn();
+
+        window.addEventListener('scroll', handlePawScroll, { passive: true });
+        handlePawScroll();
 
         pawTopBtn.addEventListener('click', () => {
-          window.scrollTo({ top: 0, behavior: 'smooth' });
-          leftTabs.forEach(t => t.classList.toggle('active', t.dataset.target === 'overview'));
+          if (scrollDirection === 'up') {
+            window.scrollTo({ top: document.documentElement.scrollHeight, behavior: 'smooth' });
+            leftTabs.forEach(t => t.classList.toggle('active', t.dataset.target === 'contact'));
+          } else {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            leftTabs.forEach(t => t.classList.toggle('active', t.dataset.target === 'overview'));
+          }
         });
       }
 
-      /* 3. IntersectionObserver Scroll Reveal */
+      /* 3. Right-Pointing Paw Button for Brand Logos Track */
+      const brandsScrollTrack = document.getElementById('brandsScrollTrack');
+      const pawScrollRightBtn = document.getElementById('pawScrollRightBtn');
+      if (brandsScrollTrack && pawScrollRightBtn) {
+        pawScrollRightBtn.addEventListener('click', () => {
+          const maxScroll = brandsScrollTrack.scrollWidth - brandsScrollTrack.clientWidth;
+          if (brandsScrollTrack.scrollLeft >= maxScroll - 10) {
+            brandsScrollTrack.scrollTo({ left: 0, behavior: 'smooth' });
+          } else {
+            brandsScrollTrack.scrollBy({ left: 310, behavior: 'smooth' });
+          }
+        });
+      }
+
+      /* 4. IntersectionObserver Scroll Reveal */
       const reveals = document.querySelectorAll('.reveal');
       if ('IntersectionObserver' in window) {
         const observer = new IntersectionObserver(
@@ -1793,7 +1924,7 @@
         reveals.forEach(el => el.classList.add('is-visible'));
       }
 
-      /* 4. Case Study Modals */
+      /* 5. Case Study Modals */
       const backdrop = document.getElementById('modalBackdrop');
       const clickableCards = document.querySelectorAll('.exp-card.clickable[data-modal]');
       const dialogs = document.querySelectorAll('.modal-dialog');
@@ -1847,7 +1978,7 @@
         if (e.key === 'Escape') closeModal();
       });
 
-      /* 5. Filterable Experience & Education Cards */
+      /* 6. Filterable Experience & Education Cards */
       const filterBtns = document.querySelectorAll('.filter-btn');
       const expCards = document.querySelectorAll('.exp-card[data-category]');
 
@@ -1868,7 +1999,7 @@
         });
       });
 
-      /* 6. One-Click Email Copy with Toast */
+      /* 7. One-Click Email Copy with Toast */
       const copyEmailBtn = document.getElementById('copyEmailBtn');
       const copyToast = document.getElementById('copyToast');
       let toastTimeout;
