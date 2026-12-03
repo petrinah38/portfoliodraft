@@ -358,7 +358,7 @@
       transform: translateY(-1px);
     }
 
-    /* Profile Photo Frame (Centred & Zoomed to Fill Circle) + Hibiscus Sticker */
+    /* Profile Photo Frame (Zoomed & Centred on Petrina in the Bottom-Centre of Shot) + Hibiscus Sticker */
     .pfp-holder {
       position: relative;
       width: 164px;
@@ -384,8 +384,9 @@
       width: 100%;
       height: 100%;
       object-fit: cover;
-      object-position: center 22%;
-      transform: scale(1.24);
+      object-position: 50% 88%;
+      transform: scale(1.75);
+      transform-origin: 50% 88%;
       display: block;
     }
 
@@ -417,7 +418,7 @@
     }
 
     /* =========================================================
-       SCROLLABLE CIRCULAR BRAND FLIP CARDS + RIGHT-PAW SCROLL BUTTON
+       SCROLLABLE CIRCULAR BRAND FLIP CARDS + LEFT & RIGHT PAW ARROWS
        ========================================================= */
     .brands-zone {
       margin-top: 38px;
@@ -429,7 +430,7 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 12px;
+      margin-bottom: 10px;
     }
 
     .brands-zone-title {
@@ -443,28 +444,28 @@
     .brands-carousel-wrap {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 8px;
       position: relative;
     }
 
     .brands-scroll-track {
       display: flex;
-      gap: 16px;
+      gap: 18px;
       overflow-x: auto;
-      padding: 14px 8px 18px;
+      padding: 20px 14px 24px;
       scroll-snap-type: x mandatory;
       -webkit-overflow-scrolling: touch;
-      scrollbar-width: none; /* Firefox */
-      -ms-overflow-style: none; /* IE/Edge */
+      scrollbar-width: none;
+      -ms-overflow-style: none;
       flex: 1;
     }
 
     .brands-scroll-track::-webkit-scrollbar {
-      display: none; /* Chrome/Safari */
+      display: none;
     }
 
-    /* Right-Pointing Cat Paw Scroll Button */
-    .paw-scroll-right-btn {
+    /* Left & Right Pointing Cat Paw Scroll Buttons */
+    .paw-scroll-btn {
       flex-shrink: 0;
       background: transparent;
       border: none;
@@ -474,44 +475,48 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.2s ease;
     }
 
-    .paw-scroll-right-btn:hover {
-      transform: translateX(4px) scale(1.1);
+    .paw-scroll-btn:hover {
+      transform: scale(1.14);
     }
 
-    .paw-scroll-right-btn:focus {
+    .paw-scroll-btn:focus {
       outline: none;
     }
 
-    .paw-scroll-right-btn svg {
-      width: 40px;
-      height: 40px;
+    .paw-scroll-btn svg {
+      width: 38px;
+      height: 38px;
       display: block;
     }
 
+    /* Pure Circular Flip Card — Zero Square Bounding Box */
     .brand-flip-card {
       flex: 0 0 138px;
       height: 138px;
+      border-radius: 50%;
       perspective: 1000px;
       scroll-snap-align: start;
       cursor: pointer;
-      transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1), z-index 0s;
+      position: relative;
       z-index: 1;
+      transition: transform 0.34s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
-    /* Pop-up & zoom in when hovered */
+    /* Strong Pop-Out & Zoom Forward on Hover */
     .brand-flip-card:hover,
     .brand-flip-card:focus-within {
-      transform: scale(1.11) translateY(-5px);
-      z-index: 15;
+      transform: scale(1.16) translateY(-7px);
+      z-index: 20;
     }
 
     .brand-flip-inner {
       position: relative;
       width: 100%;
       height: 100%;
+      border-radius: 50%;
       transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
       transform-style: preserve-3d;
     }
@@ -535,13 +540,19 @@
       padding: 12px;
       text-align: center;
       overflow: hidden;
+      clip-path: circle(50% at 50% 50%);
     }
 
-    /* Front: Bigger Logo Filling Circle */
+    /* Front: Clean Circular Shadow Matching Profile Circle */
     .brand-front {
       background: #FFFFFF;
       border: 4px solid #FFFFFF;
-      box-shadow: 0 8px 22px rgba(34, 43, 35, 0.1), 0 0 0 1px var(--border-ink);
+      box-shadow: 0 10px 26px rgba(34, 43, 35, 0.14);
+    }
+
+    .brand-flip-card:hover .brand-front,
+    .brand-flip-card:hover .brand-back {
+      box-shadow: 0 18px 36px rgba(34, 43, 35, 0.24);
     }
 
     .brand-front img {
@@ -551,7 +562,6 @@
       display: block;
     }
 
-    /* Extra scale boost for wide/horizontal logos so they fill the circle nicely */
     .brand-front img.logo-wide {
       width: 90%;
       height: 76%;
@@ -577,7 +587,7 @@
 
     .brand-back strong {
       font-family: 'Instrument Serif', Georgia, serif;
-      font-size: 1.2rem;
+      font-size: 1.22rem;
       font-weight: 400;
       line-height: 1.1;
       color: #FFFFFF;
@@ -608,30 +618,6 @@
       font-size: clamp(2.05rem, 4vw, 2.7rem);
       font-weight: 400;
       line-height: 1.05;
-    }
-
-    .mini-pill {
-      background: var(--ink);
-      color: var(--sheet-cream);
-      font-size: 0.75rem;
-      font-style: italic;
-      padding: 5px 14px;
-      border-radius: 99px;
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .mini-dots {
-      display: inline-flex;
-      gap: 4px;
-    }
-
-    .mini-dots span {
-      width: 6px;
-      height: 6px;
-      background: var(--terracotta);
-      border-radius: 50%;
     }
 
     .section-sub {
@@ -1293,7 +1279,7 @@
             </p>
           </div>
 
-          <!-- Profile Photo Frame + Hibiscus Sticker -->
+          <!-- Profile Photo Frame (Centred on Petrina) + Hibiscus Sticker -->
           <div class="pfp-holder">
             <div class="pfp-circle">
               <img src="./images/pet.png" alt="Petrina Ho" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
@@ -1318,13 +1304,25 @@
           </div>
         </div>
 
-        <!-- Scrollable Circular Brand Flip Cards + Right-Arrow Paw Button -->
+        <!-- Chronological Scrollable Circular Brand Flip Cards + Left & Right Paw Buttons -->
         <div class="brands-zone">
           <div class="brands-zone-header">
             <span class="brands-zone-title">Brands &amp; Organisations Worked With</span>
           </div>
 
           <div class="brands-carousel-wrap">
+            <!-- Left-Pointing Cat Paw Button -->
+            <button type="button" class="paw-scroll-btn" id="pawScrollLeftBtn" aria-label="Scroll brands left" title="Previous brands">
+              <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <ellipse cx="16" cy="24" rx="5.2" ry="6.8" transform="rotate(-18 16 24)" fill="#C85A3B"/>
+                <ellipse cx="26.5" cy="15.5" rx="5.2" ry="7" transform="rotate(-6 26.5 15.5)" fill="#C85A3B"/>
+                <ellipse cx="37.5" cy="15.5" rx="5.2" ry="7" transform="rotate(6 37.5 15.5)" fill="#C85A3B"/>
+                <ellipse cx="48" cy="24" rx="5.2" ry="6.8" transform="rotate(18 48 24)" fill="#C85A3B"/>
+                <path d="M32 27 C23 27, 15 35, 16 44 C16.8 50, 22 52, 27 50.5 C30 49.6, 34 49.6, 37 50.5 C42 52, 47.2 50, 48 44 C49 35, 41 27, 32 27 Z" fill="#C85A3B"/>
+                <path d="M38 39 H26 M30.5 34.5 L26 39 L30.5 43.5" stroke="#F9F8F3" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </button>
+
             <div class="brands-scroll-track" id="brandsScrollTrack">
               <!-- 1. YouTrip -->
               <div class="brand-flip-card" tabindex="0">
@@ -1354,16 +1352,16 @@
                 </div>
               </div>
 
-              <!-- 3. Omnicom Media Group (OMG) -->
+              <!-- 3. Philips -->
               <div class="brand-flip-card" tabindex="0">
                 <div class="brand-flip-inner">
                   <div class="brand-front">
-                    <img src="./images/omg.png" alt="Omnicom Media Group" class="logo-wide" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
-                    <strong class="brand-fallback-text" style="display: none;">OMG</strong>
+                    <img src="./images/Phillips-Logo-2008new.png" alt="Philips" class="logo-wide" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
+                    <strong class="brand-fallback-text" style="display: none;">Philips</strong>
                   </div>
                   <div class="brand-back">
-                    <strong>OMG</strong>
-                    <span>Media Agency • Performance</span>
+                    <strong>Philips</strong>
+                    <span>Consumer Electronics • QBRs</span>
                   </div>
                 </div>
               </div>
@@ -1382,21 +1380,7 @@
                 </div>
               </div>
 
-              <!-- 5. Apple -->
-              <div class="brand-flip-card" tabindex="0">
-                <div class="brand-flip-inner">
-                  <div class="brand-front">
-                    <img src="./images/apple.svg" alt="Apple" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
-                    <strong class="brand-fallback-text" style="display: none;">Apple</strong>
-                  </div>
-                  <div class="brand-back">
-                    <strong>Apple</strong>
-                    <span>Consumer Tech • via OMG</span>
-                  </div>
-                </div>
-              </div>
-
-              <!-- 6. Gov.sg -->
+              <!-- 5. Gov.sg -->
               <div class="brand-flip-card" tabindex="0">
                 <div class="brand-flip-inner">
                   <div class="brand-front">
@@ -1410,16 +1394,30 @@
                 </div>
               </div>
 
-              <!-- 7. Philips -->
+              <!-- 6. Omnicom Media Group (OMG) -->
               <div class="brand-flip-card" tabindex="0">
                 <div class="brand-flip-inner">
                   <div class="brand-front">
-                    <img src="./images/Phillips-Logo-2008new.png" alt="Philips" class="logo-wide" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
-                    <strong class="brand-fallback-text" style="display: none;">Philips</strong>
+                    <img src="./images/omg.png" alt="Omnicom Media Group" class="logo-wide" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
+                    <strong class="brand-fallback-text" style="display: none;">OMG</strong>
                   </div>
                   <div class="brand-back">
-                    <strong>Philips</strong>
-                    <span>Consumer Electronics • QBRs</span>
+                    <strong>OMG</strong>
+                    <span>Media Agency • Performance</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- 7. Apple -->
+              <div class="brand-flip-card" tabindex="0">
+                <div class="brand-flip-inner">
+                  <div class="brand-front">
+                    <img src="./images/apple.svg" alt="Apple" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
+                    <strong class="brand-fallback-text" style="display: none;">Apple</strong>
+                  </div>
+                  <div class="brand-back">
+                    <strong>Apple</strong>
+                    <span>Consumer Tech • via OMG</span>
                   </div>
                 </div>
               </div>
@@ -1453,8 +1451,8 @@
               </div>
             </div>
 
-            <!-- Right-Pointing Cat Paw Button (Replaces Scrollbar) -->
-            <button type="button" class="paw-scroll-right-btn" id="pawScrollRightBtn" aria-label="Scroll brands right" title="See more brands">
+            <!-- Right-Pointing Cat Paw Button -->
+            <button type="button" class="paw-scroll-btn" id="pawScrollRightBtn" aria-label="Scroll brands right" title="Next brands">
               <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
                 <ellipse cx="16" cy="24" rx="5.2" ry="6.8" transform="rotate(-18 16 24)" fill="#C85A3B"/>
                 <ellipse cx="26.5" cy="15.5" rx="5.2" ry="7" transform="rotate(-6 26.5 15.5)" fill="#C85A3B"/>
@@ -1474,10 +1472,6 @@
       <section id="impact" class="sheet-section sec-impact reveal">
         <div class="section-header-row">
           <h2 class="section-title">Core Impact</h2>
-          <div class="mini-pill">
-            <span>By the Numbers</span>
-            <div class="mini-dots"><span></span><span></span><span></span></div>
-          </div>
         </div>
 
         <div class="impact-grid">
@@ -1507,9 +1501,9 @@
         <div class="section-header-row">
           <h2 class="section-title">Experience &amp; Case Studies</h2>
           <div class="filter-bar" role="tablist" aria-label="Filter experience">
-            <button class="filter-btn active" data-filter="all" role="tab" aria-selected="true">All</button>
-            <button class="filter-btn" data-filter="work" role="tab" aria-selected="false">Roles</button>
-            <button class="filter-btn" data-filter="edu" role="tab" aria-selected="false">Education &amp; Certs</button>
+            <button class="filter-btn active" data-filter="work" role="tab" aria-selected="true">Roles</button>
+            <button class="filter-btn" data-filter="edu" role="tab" aria-selected="false">Education</button>
+            <button class="filter-btn" data-filter="certs" role="tab" aria-selected="false">Certs</button>
           </div>
         </div>
         <p class="section-sub">Hover over any role card to zoom in, or click a work card to open its full campaign breakdown.</p>
@@ -1595,17 +1589,53 @@
             </div>
           </article>
 
-          <!-- Education & Certifications Card -->
-          <article class="exp-card span-full" data-category="edu">
+          <!-- Education Card (Separate) -->
+          <article class="exp-card hidden" data-category="edu">
             <div>
               <div class="exp-top">
-                <span class="exp-org">Education &amp; Certifications</span>
-                <span class="exp-date">2020 – Present</span>
+                <span class="exp-org">University</span>
+                <span class="exp-date">Aug 2024 – Present</span>
               </div>
-              <h3>Academic Background &amp; Technical Credentials</h3>
+              <h3>Singapore University of Social Sciences (SUSS)</h3>
+              <p>Bachelor of Arts in Marketing and English Language — focusing on consumer behaviour, integrated marketing communications, and quantitative analytics.</p>
+            </div>
+            <div class="exp-footer">
+              <div class="tag-row">
+                <span class="tag">B.A. Marketing &amp; English</span>
+                <span class="tag">Singapore</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="exp-card hidden" data-category="edu">
+            <div>
+              <div class="exp-top">
+                <span class="exp-org">Polytechnic</span>
+                <span class="exp-date">Apr 2020 – Apr 2023</span>
+              </div>
+              <h3>Singapore Polytechnic</h3>
+              <p>Diploma in Business Administration (Marketing Specialisation) — grounded in market research, campaign planning, and digital strategy.</p>
+            </div>
+            <div class="exp-footer">
+              <div class="tag-row">
+                <span class="tag">Diploma in Business Admin</span>
+                <span class="tag">Marketing</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Certifications Card (Separate) -->
+          <article class="exp-card span-full hidden" data-category="certs">
+            <div>
+              <div class="exp-top">
+                <span class="exp-org">Credentials &amp; Honours</span>
+                <span class="exp-date">2023 – 2025</span>
+              </div>
+              <h3>Technical Certifications &amp; Industry Programmes</h3>
               <p style="margin-bottom: 10px;">
-                <strong>Singapore University of Social Sciences (SUSS):</strong> B.A. in Marketing and English Language (Aug 2024 – Present)<br>
-                <strong>Singapore Polytechnic:</strong> Diploma in Business Administration — Marketing (Apr 2020 – Apr 2023)
+                <strong>SQL for Non-Programmers (2025):</strong> Querying relational marketing datasets, cohort segmentation, and funnel performance analysis.<br>
+                <strong>Salesforce Essential Training (2025):</strong> CRM pipeline management, lead lifecycle tracking, and customer data hygiene.<br>
+                <strong>OMG LEAP Selectee (2023):</strong> Selected for Omnicom Media Group’s talent accelerator to conceptualise and pitch a campaign for Scoot Airlines.
               </p>
             </div>
             <div class="exp-footer">
@@ -1828,7 +1858,7 @@
       const pawTopBtn = document.getElementById('pawTopBtn');
       if (pawTopBtn) {
         let lastScrollY = window.scrollY;
-        let scrollDirection = 'down'; // 'down' => show Up arrow; 'up' => show Down arrow
+        let scrollDirection = 'down';
 
         const handlePawScroll = () => {
           const currentY = window.scrollY;
@@ -1837,13 +1867,11 @@
 
           if (Math.abs(currentY - lastScrollY) > 8) {
             if (currentY < lastScrollY && currentY > 220) {
-              // User is scrolling back UP -> flip paw arrow to point DOWN
               scrollDirection = 'up';
               pawTopBtn.classList.add('scroll-down');
               pawTopBtn.setAttribute('aria-label', 'Scroll to bottom');
               pawTopBtn.setAttribute('title', 'Jump to bottom');
             } else if (currentY > lastScrollY) {
-              // User is scrolling DOWN -> point paw arrow UP
               scrollDirection = 'down';
               pawTopBtn.classList.remove('scroll-down');
               pawTopBtn.setAttribute('aria-label', 'Scroll back to top');
@@ -1867,10 +1895,20 @@
         });
       }
 
-      /* 3. Right-Pointing Paw Button for Brand Logos Track */
+      /* 3. Left & Right Paw Buttons for Brand Logos Track */
       const brandsScrollTrack = document.getElementById('brandsScrollTrack');
+      const pawScrollLeftBtn = document.getElementById('pawScrollLeftBtn');
       const pawScrollRightBtn = document.getElementById('pawScrollRightBtn');
-      if (brandsScrollTrack && pawScrollRightBtn) {
+
+      if (brandsScrollTrack && pawScrollLeftBtn && pawScrollRightBtn) {
+        pawScrollLeftBtn.addEventListener('click', () => {
+          if (brandsScrollTrack.scrollLeft <= 10) {
+            brandsScrollTrack.scrollTo({ left: brandsScrollTrack.scrollWidth, behavior: 'smooth' });
+          } else {
+            brandsScrollTrack.scrollBy({ left: -310, behavior: 'smooth' });
+          }
+        });
+
         pawScrollRightBtn.addEventListener('click', () => {
           const maxScroll = brandsScrollTrack.scrollWidth - brandsScrollTrack.clientWidth;
           if (brandsScrollTrack.scrollLeft >= maxScroll - 10) {
@@ -1954,7 +1992,7 @@
         if (e.key === 'Escape') closeModal();
       });
 
-      /* 6. Filterable Experience & Education Cards */
+      /* 6. Filterable Roles, Education & Certs Cards */
       const filterBtns = document.querySelectorAll('.filter-btn');
       const expCards = document.querySelectorAll('.exp-card[data-category]');
 
@@ -1969,7 +2007,7 @@
           btn.setAttribute('aria-selected', 'true');
 
           expCards.forEach(card => {
-            const match = filter === 'all' || card.dataset.category === filter;
+            const match = card.dataset.category === filter;
             card.classList.toggle('hidden', !match);
           });
         });
