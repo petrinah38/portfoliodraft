@@ -10,7 +10,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
     /* =========================================================
-       PETRINA'S PORTFOLIO — STICKY TOP INDEX DIVIDER BINDER
+       PETRINA'S PORTFOLIO — STICKY LEFT-EDGE INDEX DIVIDER BINDER
        Cohesive Light Nature Palette: Misty Sage, Cream & Sand
        ========================================================= */
 
@@ -53,9 +53,9 @@
       color: var(--ink);
       line-height: 1.65;
       -webkit-font-smoothing: antialiased;
-      padding: 20px 24px 80px;
+      padding: 32px 24px 80px;
       position: relative;
-      overflow-x: hidden;
+      overflow-x: clip;
     }
 
     body.modal-open {
@@ -143,108 +143,117 @@
     }
 
     /* =========================================================
-       BINDER WORKSPACE: STICKY TOP DIVIDER TABS + FOLDER SHEET
+       BINDER WORKSPACE: STICKY LEFT-EDGE DIVIDER TABS + FOLDER SHEET
        ========================================================= */
     .binder-workspace {
-      max-width: 980px;
+      max-width: 1020px;
       margin: 0 auto;
+      display: grid;
+      grid-template-columns: 64px 1fr;
+      align-items: start;
       position: relative;
       z-index: 10;
     }
 
-    .top-tabs-rail {
+    .left-tabs-rail {
       position: sticky;
-      top: 0;
-      z-index: 90;
+      top: 34px;
       display: flex;
+      flex-direction: column;
       align-items: flex-end;
       gap: 6px;
-      padding: 10px 24px 0;
-      background: linear-gradient(to bottom, rgba(217, 226, 206, 0.96) 72%, rgba(217, 226, 206, 0) 100%);
+      padding-top: 28px;
+      z-index: 20;
     }
 
-    .top-tab {
-      display: inline-flex;
+    .left-tab {
+      display: flex;
+      flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 8px;
-      padding: 9px 16px 10px;
-      border-top-left-radius: 16px;
-      border-top-right-radius: 16px;
+      gap: 7px;
+      width: 48px;
+      padding: 13px 6px;
+      border-top-left-radius: 18px 24px;
+      border-bottom-left-radius: 18px 24px;
       border: 1.5px solid var(--border-ink);
-      border-bottom: none;
+      border-right: none;
       text-decoration: none;
       color: var(--muted);
-      font-size: 0.82rem;
+      font-size: 0.74rem;
       font-weight: 700;
       position: relative;
-      top: 1.5px;
+      right: -1.5px;
       opacity: 0.88;
-      box-shadow: 0 -3px 10px rgba(34, 43, 35, 0.04);
-      transition: padding 0.25s cubic-bezier(0.22, 1, 0.36, 1),
-                  font-size 0.25s ease,
+      box-shadow: -4px 4px 12px rgba(34, 43, 35, 0.05);
+      transition: width 0.26s cubic-bezier(0.22, 1, 0.36, 1),
+                  padding 0.26s cubic-bezier(0.22, 1, 0.36, 1),
+                  font-size 0.22s ease,
                   color 0.2s ease,
                   opacity 0.2s ease,
                   transform 0.2s ease,
-                  box-shadow 0.25s ease;
+                  box-shadow 0.26s ease;
     }
 
-    .top-tab:nth-child(1) { background: var(--sheet-cream); }
-    .top-tab:nth-child(2) { background: var(--sec-sage); }
-    .top-tab:nth-child(3) { background: var(--sec-sand); }
-    .top-tab:nth-child(4) { background: var(--sheet-cream); }
+    .left-tab:nth-child(1) { background: var(--sheet-cream); }
+    .left-tab:nth-child(2) { background: var(--sec-sage); }
+    .left-tab:nth-child(3) { background: var(--sec-sand); }
+    .left-tab:nth-child(4) { background: var(--sheet-cream); }
 
-    .top-tab:hover {
+    .left-tab:hover {
       opacity: 1;
       color: var(--ink);
-      transform: translateY(-2px);
+      transform: translateX(-3px);
     }
 
-    /* Active Tab Expands Bigger & Taller at the Top */
-    .top-tab.active {
-      padding: 14px 24px 13px;
-      font-size: 0.94rem;
+    /* Active Left Tab Grows Wider, Taller & Bigger */
+    .left-tab.active {
+      width: 62px;
+      padding: 20px 9px;
+      font-size: 0.84rem;
       color: var(--ink);
       opacity: 1;
-      z-index: 95;
-      border-top: 3px solid var(--terracotta);
-      box-shadow: 0 -6px 18px rgba(34, 43, 35, 0.1);
+      z-index: 25;
+      border-left: 3px solid var(--terracotta);
+      box-shadow: -7px 7px 18px rgba(34, 43, 35, 0.12);
     }
 
-    .top-tab.active .tab-num {
+    .left-tab.active .tab-num {
       color: var(--terracotta);
-      font-size: 1.12rem;
+      font-size: 1.05rem;
     }
 
-    .top-tab.active .tab-sticker {
-      width: 30px;
-      height: 30px;
+    .left-tab.active .tab-sticker {
+      width: 32px;
+      height: 32px;
     }
 
-    .top-tab.active .tab-sticker svg {
-      width: 22px;
-      height: 22px;
+    .left-tab.active .tab-sticker svg {
+      width: 23px;
+      height: 23px;
     }
 
-    .tab-label-horizontal {
-      letter-spacing: 0.02em;
+    .tab-label-vertical {
+      writing-mode: vertical-rl;
+      transform: rotate(180deg);
+      letter-spacing: 0.03em;
       white-space: nowrap;
       display: inline-flex;
       align-items: center;
-      gap: 5px;
+      gap: 4px;
     }
 
     .tab-num {
       font-family: 'Instrument Serif', Georgia, serif;
-      font-size: 0.98rem;
+      font-size: 0.9rem;
       font-weight: 400;
       color: var(--muted);
-      transition: font-size 0.25s ease, color 0.2s ease;
+      transition: font-size 0.22s ease, color 0.2s ease;
     }
 
     .tab-sticker {
-      width: 24px;
-      height: 24px;
+      width: 25px;
+      height: 25px;
       border-radius: 50%;
       background: #FFFFFF;
       border: 1.5px solid rgba(34, 43, 35, 0.14);
@@ -254,18 +263,18 @@
       justify-content: center;
       flex-shrink: 0;
       transform: rotate(-5deg);
-      transition: width 0.25s ease, height 0.25s ease;
+      transition: width 0.26s ease, height 0.26s ease;
     }
 
-    .top-tab:nth-child(even) .tab-sticker {
+    .left-tab:nth-child(even) .tab-sticker {
       transform: rotate(5deg);
     }
 
     .tab-sticker svg {
-      width: 17px;
-      height: 17px;
+      width: 18px;
+      height: 18px;
       display: block;
-      transition: width 0.25s ease, height 0.25s ease;
+      transition: width 0.26s ease, height 0.26s ease;
     }
 
     .folder-sheet {
@@ -284,7 +293,7 @@
     .sheet-section {
       padding: 44px 48px 50px;
       position: relative;
-      scroll-margin-top: 64px;
+      scroll-margin-top: 24px;
     }
 
     .sec-overview {
@@ -1123,31 +1132,30 @@
     }
 
     @media (max-width: 680px) {
-      body { padding: 10px 10px 72px; }
-      .top-tabs-rail {
-        padding: 8px 10px 0;
-        gap: 4px;
-        overflow-x: auto;
-        scrollbar-width: none;
+      body { padding: 14px 10px 72px; }
+      .binder-workspace {
+        grid-template-columns: 48px 1fr;
       }
-      .top-tabs-rail::-webkit-scrollbar {
-        display: none;
+      .left-tabs-rail {
+        top: 14px;
       }
-      .top-tab {
-        padding: 8px 11px 9px;
+      .left-tab {
+        width: 38px;
+        padding: 11px 4px;
+        font-size: 0.68rem;
+      }
+      .left-tab.active {
+        width: 46px;
+        padding: 15px 6px;
         font-size: 0.74rem;
       }
-      .top-tab.active {
-        padding: 11px 14px 11px;
-        font-size: 0.82rem;
-      }
       .tab-sticker {
-        width: 20px;
-        height: 20px;
+        width: 22px;
+        height: 22px;
       }
       .tab-sticker svg {
-        width: 14px;
-        height: 14px;
+        width: 15px;
+        height: 15px;
       }
       .sheet-section { padding: 28px 18px 34px; }
       .hero-grid, .exp-cards-grid { grid-template-columns: 1fr; }
@@ -1191,11 +1199,11 @@
 
   <div class="binder-workspace">
 
-    <!-- STICKY TOP BINDER DIVIDER TABS (ACTIVE TAB EXPANDS BIGGER & TALLER) -->
-    <nav class="top-tabs-rail" aria-label="Portfolio binder tabs">
+    <!-- STICKY LEFT-EDGE BINDER DIVIDER TABS (FOLLOWS SCROLL & EXPANDS FOR ACTIVE SECTION) -->
+    <nav class="left-tabs-rail" aria-label="Portfolio binder tabs">
 
       <!-- Tab 01: Overview + HIBISCUS STICKER -->
-      <a href="#overview" class="top-tab active" data-target="overview">
+      <a href="#overview" class="left-tab active" data-target="overview">
         <span class="tab-sticker" aria-hidden="true">
           <svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
             <path d="M50 48C38 24 14 22 10 38C6 54 28 62 50 48Z" fill="#C85A3B"/>
@@ -1208,11 +1216,11 @@
             <circle cx="81" cy="25" r="3" fill="#F4DF86"/>
           </svg>
         </span>
-        <span class="tab-label-horizontal"><span class="tab-num">01.</span> Overview</span>
+        <span class="tab-label-vertical"><span class="tab-num">01.</span> Overview</span>
       </a>
 
       <!-- Tab 02: Impact + GOLDEN TABBY STICKER -->
-      <a href="#impact" class="top-tab" data-target="impact">
+      <a href="#impact" class="left-tab" data-target="impact">
         <span class="tab-sticker" aria-hidden="true">
           <svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
             <path d="M22 44 L18 14 C18 10, 25 10, 29 14 L42 30 Z" fill="#A68259"/>
@@ -1230,11 +1238,11 @@
             <path d="M30 81 Q50 90 70 81 L62 94 L38 94 Z" fill="#C85A3B"/>
           </svg>
         </span>
-        <span class="tab-label-horizontal"><span class="tab-num">02.</span> Impact</span>
+        <span class="tab-label-vertical"><span class="tab-num">02.</span> Impact</span>
       </a>
 
       <!-- Tab 03: Experience + BABY'S BREATH STICKER -->
-      <a href="#experience" class="top-tab" data-target="experience">
+      <a href="#experience" class="left-tab" data-target="experience">
         <span class="tab-sticker" aria-hidden="true">
           <svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
             <path d="M50 88 C50 64, 46 44, 34 24" stroke="#5A7247" stroke-width="3" stroke-linecap="round"/>
@@ -1255,11 +1263,11 @@
             <circle cx="68" cy="48" r="1.8" fill="#E7D89C"/>
           </svg>
         </span>
-        <span class="tab-label-horizontal"><span class="tab-num">03.</span> Experience</span>
+        <span class="tab-label-vertical"><span class="tab-num">03.</span> Experience</span>
       </a>
 
       <!-- Tab 04: Contact + TUXEDO CAT STICKER -->
-      <a href="#contact" class="top-tab" data-target="contact">
+      <a href="#contact" class="left-tab" data-target="contact">
         <span class="tab-sticker" aria-hidden="true">
           <svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
             <path d="M22 44 L18 14 C18 10, 25 10, 29 14 L42 30 Z" fill="#231F20"/>
@@ -1279,7 +1287,7 @@
             <path d="M44 69 Q47 72 50 69 Q53 72 56 69" stroke="#231F20" stroke-width="2" stroke-linecap="round" fill="none"/>
           </svg>
         </span>
-        <span class="tab-label-horizontal"><span class="tab-num">04.</span> Contact</span>
+        <span class="tab-label-vertical"><span class="tab-num">04.</span> Contact</span>
       </a>
 
     </nav>
@@ -2044,19 +2052,19 @@
 
   <script>
     document.addEventListener('DOMContentLoaded', () => {
-      /* 1. Sticky Top Divider Tabs: Active State on Scroll & Click */
-      const topTabs = document.querySelectorAll('.top-tab');
+      /* 1. Sticky Left-Edge Divider Tabs: Active State on Scroll & Click */
+      const leftTabs = document.querySelectorAll('.left-tab');
       const sections = ['overview', 'impact', 'experience', 'contact']
         .map(id => document.getElementById(id))
         .filter(Boolean);
 
       const setActiveTab = (targetId) => {
-        topTabs.forEach(tab => {
+        leftTabs.forEach(tab => {
           tab.classList.toggle('active', tab.dataset.target === targetId);
         });
       };
 
-      topTabs.forEach(tab => {
+      leftTabs.forEach(tab => {
         tab.addEventListener('click', () => {
           setActiveTab(tab.dataset.target);
         });
