@@ -88,61 +88,6 @@
     }
 
     /* =========================================================
-       CUTE CAT-PAW DIRECTIONAL BUTTON (PAW ONLY — NO CIRCLE/OUTLINE)
-       ========================================================= */
-    .paw-top-btn {
-      position: fixed;
-      bottom: 24px;
-      left: 24px;
-      width: 48px;
-      height: 48px;
-      border-radius: 0;
-      background: transparent;
-      border: none;
-      outline: none;
-      box-shadow: none;
-      padding: 0;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-      z-index: 150;
-      opacity: 0;
-      visibility: hidden;
-      transform: translateY(14px) scale(0.92);
-      transition: opacity 0.25s ease, visibility 0.25s ease, transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-
-    .paw-top-btn.visible {
-      opacity: 1;
-      visibility: visible;
-      transform: translateY(0) scale(1);
-    }
-
-    .paw-top-btn:hover {
-      transform: translateY(-4px) scale(1.1);
-    }
-
-    .paw-top-btn:focus {
-      outline: none;
-    }
-
-    .paw-top-btn svg {
-      width: 42px;
-      height: 42px;
-      display: block;
-    }
-
-    .paw-arrow-group {
-      transform-origin: 32px 39px;
-      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-
-    .paw-top-btn.scroll-down .paw-arrow-group {
-      transform: rotate(180deg);
-    }
-
-    /* =========================================================
        BINDER WORKSPACE: STICKY LEFT-EDGE DIVIDER TABS + FOLDER SHEET
        ========================================================= */
     .binder-workspace {
@@ -162,7 +107,7 @@
       flex-direction: column;
       align-items: flex-end;
       gap: 6px;
-      padding-top: 28px;
+      padding: 28px 0;
       z-index: 20;
     }
 
@@ -370,7 +315,7 @@
       font-weight: 700;
     }
 
-    /* Profile Photo Frame (Chest-Up Crop, Centred Face + Waterfall Backdrop) + Hibiscus Sticker */
+    /* Profile Photo Frame (Slightly Closer Zoom, Face Centred + Waterfall Backdrop) + Hibiscus Sticker */
     .pfp-holder {
       position: relative;
       width: 164px;
@@ -396,9 +341,9 @@
       width: 100%;
       height: 100%;
       object-fit: cover;
-      object-position: 50% 62%;
-      transform: scale(1.22);
-      transform-origin: 50% 62%;
+      object-position: 50% 60%;
+      transform: scale(1.42);
+      transform-origin: 50% 60%;
       display: block;
     }
 
@@ -1160,7 +1105,6 @@
       .sheet-section { padding: 28px 18px 34px; }
       .hero-grid, .exp-cards-grid { grid-template-columns: 1fr; }
       .pfp-holder { margin: 8px auto 0; }
-      .paw-top-btn { bottom: 16px; left: 16px; width: 42px; height: 42px; }
     }
   </style>
 </head>
@@ -1182,20 +1126,6 @@
     <path d="M74 128 Q98 118 92 96 Q74 106 74 128 Z" stroke="#4D5C4E" stroke-width="1.2" fill="none"/>
     <path d="M118 72 Q142 66 136 44 Q118 54 118 72 Z" stroke="#4D5C4E" stroke-width="1.2" fill="none"/>
   </svg>
-
-  <!-- CUTE CAT-PAW DIRECTIONAL BUTTON (UP ARROW WHEN SCROLLING DOWN, FLIPS TO DOWN ARROW WHEN SCROLLING BACK UP) -->
-  <button type="button" class="paw-top-btn" id="pawTopBtn" aria-label="Scroll back to top" title="Back to top">
-    <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-      <ellipse cx="16" cy="24" rx="5.2" ry="6.8" transform="rotate(-18 16 24)" fill="#C85A3B"/>
-      <ellipse cx="26.5" cy="15.5" rx="5.2" ry="7" transform="rotate(-6 26.5 15.5)" fill="#C85A3B"/>
-      <ellipse cx="37.5" cy="15.5" rx="5.2" ry="7" transform="rotate(6 37.5 15.5)" fill="#C85A3B"/>
-      <ellipse cx="48" cy="24" rx="5.2" ry="6.8" transform="rotate(18 48 24)" fill="#C85A3B"/>
-      <path d="M32 27 C23 27, 15 35, 16 44 C16.8 50, 22 52, 27 50.5 C30 49.6, 34 49.6, 37 50.5 C42 52, 47.2 50, 48 44 C49 35, 41 27, 32 27 Z" fill="#C85A3B"/>
-      <g class="paw-arrow-group">
-        <path d="M32 45 V33 M27.5 37.5 L32 33 L36.5 37.5" stroke="#F9F8F3" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
-      </g>
-    </svg>
-  </button>
 
   <div class="binder-workspace">
 
@@ -1312,7 +1242,7 @@
             </p>
           </div>
 
-          <!-- Profile Photo Frame (Chest-Up Crop, Face Centred + Waterfall Backdrop) + Hibiscus Sticker -->
+          <!-- Profile Photo Frame (Slightly Closer Zoom, Face Centred + Waterfall Backdrop) + Hibiscus Sticker -->
           <div class="pfp-holder">
             <div class="pfp-circle">
               <img src="./images/pet.png" alt="Petrina Ho" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
@@ -2088,51 +2018,10 @@
         setActiveTab(currentId);
       };
 
-      /* 2. Smart Cat-Paw Directional Button (Up arrow when scrolling down, flips to Down arrow when scrolling up) */
-      const pawTopBtn = document.getElementById('pawTopBtn');
-      let lastScrollY = window.scrollY;
-      let scrollDirection = 'down';
+      window.addEventListener('scroll', updateActiveSectionOnScroll, { passive: true });
+      updateActiveSectionOnScroll();
 
-      const handleScroll = () => {
-        updateActiveSectionOnScroll();
-
-        if (!pawTopBtn) return;
-        const currentY = window.scrollY;
-        const isVisible = currentY > 220;
-        pawTopBtn.classList.toggle('visible', isVisible);
-
-        if (Math.abs(currentY - lastScrollY) > 8) {
-          if (currentY < lastScrollY && currentY > 220) {
-            scrollDirection = 'up';
-            pawTopBtn.classList.add('scroll-down');
-            pawTopBtn.setAttribute('aria-label', 'Scroll to bottom');
-            pawTopBtn.setAttribute('title', 'Jump to bottom');
-          } else if (currentY > lastScrollY) {
-            scrollDirection = 'down';
-            pawTopBtn.classList.remove('scroll-down');
-            pawTopBtn.setAttribute('aria-label', 'Scroll back to top');
-            pawTopBtn.setAttribute('title', 'Back to top');
-          }
-          lastScrollY = currentY;
-        }
-      };
-
-      window.addEventListener('scroll', handleScroll, { passive: true });
-      handleScroll();
-
-      if (pawTopBtn) {
-        pawTopBtn.addEventListener('click', () => {
-          if (scrollDirection === 'up') {
-            window.scrollTo({ top: document.documentElement.scrollHeight, behavior: 'smooth' });
-            setActiveTab('contact');
-          } else {
-            window.scrollTo({ top: 0, behavior: 'smooth' });
-            setActiveTab('overview');
-          }
-        });
-      }
-
-      /* 3. IntersectionObserver Scroll Reveal */
+      /* 2. IntersectionObserver Scroll Reveal */
       const reveals = document.querySelectorAll('.reveal');
       if ('IntersectionObserver' in window) {
         const observer = new IntersectionObserver(
@@ -2151,7 +2040,7 @@
         reveals.forEach(el => el.classList.add('is-visible'));
       }
 
-      /* 4. Case Study Pop-Up Modals (Only Triggered by Hovering or Clicking "More →") */
+      /* 3. Case Study Pop-Up Modals (Only Triggered by Hovering or Clicking "More →") */
       const backdrop = document.getElementById('modalBackdrop');
       const moreTriggers = document.querySelectorAll('.more-trigger-btn[data-modal]');
       const dialogs = document.querySelectorAll('.modal-dialog');
@@ -2216,7 +2105,7 @@
         if (e.key === 'Escape') closeModal();
       });
 
-      /* 5. Filterable Roles, Education & Certs Cards */
+      /* 4. Filterable Roles, Education & Certs Cards */
       const filterBtns = document.querySelectorAll('.filter-btn');
       const expCards = document.querySelectorAll('#experienceGrid [data-category]');
 
