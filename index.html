@@ -377,7 +377,7 @@
 
     /* =========================================================
        CONTINUOUS AUTO-SCROLLING TICKER (MARQUEE) OF BRAND FLIP CIRCLES
-       iOS Safari + Desktop WebKit Safe
+       iOS Safari + Desktop WebKit Safe (No Sticky Tap Freeze)
        ========================================================= */
     .brands-zone {
       margin-top: 38px;
@@ -419,9 +419,44 @@
       animation: brandsTicker 30s linear infinite;
     }
 
-    .brands-marquee-viewport:hover .brands-marquee-track,
-    .brands-marquee-viewport:focus-within .brands-marquee-track {
+    /* Only pause & hover-flip on devices with real mouse hover (prevents iOS tap lock) */
+    @media (hover: hover) {
+      .brands-marquee-viewport:hover .brands-marquee-track {
+        animation-play-state: paused;
+      }
+
+      .brand-flip-card:hover {
+        transform: scale(1.16) translateY(-7px);
+        z-index: 20;
+      }
+
+      .brand-flip-card:hover .brand-flip-inner {
+        transform: rotateY(180deg);
+      }
+
+      .brand-flip-card:hover .brand-front,
+      .brand-flip-card:hover .brand-back {
+        box-shadow: 0 18px 36px rgba(34, 43, 35, 0.24);
+      }
+    }
+
+    /* Controlled tap-to-flip state (auto-resets on mobile) */
+    .brands-marquee-track.is-paused {
       animation-play-state: paused;
+    }
+
+    .brand-flip-card.is-flipped {
+      transform: scale(1.12) translateY(-5px);
+      z-index: 20;
+    }
+
+    .brand-flip-card.is-flipped .brand-flip-inner {
+      transform: rotateY(180deg);
+    }
+
+    .brand-flip-card.is-flipped .brand-front,
+    .brand-flip-card.is-flipped .brand-back {
+      box-shadow: 0 16px 32px rgba(34, 43, 35, 0.22);
     }
 
     .brands-marquee-group {
@@ -455,14 +490,9 @@
       cursor: pointer;
       position: relative;
       z-index: 1;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
       transition: transform 0.34s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-
-    /* Strong Pop-Out & Zoom Forward on Hover */
-    .brand-flip-card:hover,
-    .brand-flip-card:focus-within {
-      transform: scale(1.16) translateY(-7px);
-      z-index: 20;
     }
 
     .brand-flip-inner {
@@ -470,14 +500,9 @@
       width: 100%;
       height: 100%;
       border-radius: 50%;
-      transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+      transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
       -webkit-transform-style: preserve-3d;
       transform-style: preserve-3d;
-    }
-
-    .brand-flip-card:hover .brand-flip-inner,
-    .brand-flip-card:focus-within .brand-flip-inner {
-      transform: rotateY(180deg);
     }
 
     .brand-front,
@@ -505,11 +530,6 @@
       border: 4px solid #FFFFFF;
       box-shadow: 0 10px 26px rgba(34, 43, 35, 0.14);
       transform: rotateY(0deg) translateZ(1px);
-    }
-
-    .brand-flip-card:hover .brand-front,
-    .brand-flip-card:hover .brand-back {
-      box-shadow: 0 18px 36px rgba(34, 43, 35, 0.24);
     }
 
     .brand-front img {
@@ -1398,11 +1418,11 @@
           </div>
 
           <div class="brands-marquee-viewport">
-            <div class="brands-marquee-track">
+            <div class="brands-marquee-track" id="brandsMarqueeTrack">
               <!-- Group A -->
               <div class="brands-marquee-group">
                 <!-- 1. YouTrip -->
-                <div class="brand-flip-card" tabindex="0">
+                <div class="brand-flip-card">
                   <div class="brand-flip-inner">
                     <div class="brand-front">
                       <img src="./images/youtrip.png" alt="YouTrip" class="logo-wide" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
@@ -1416,7 +1436,7 @@
                 </div>
 
                 <!-- 2. Shopee -->
-                <div class="brand-flip-card" tabindex="0">
+                <div class="brand-flip-card">
                   <div class="brand-flip-inner">
                     <div class="brand-front">
                       <img src="./images/Shopee-logonew.png" alt="Shopee" class="logo-wide" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
@@ -1430,7 +1450,7 @@
                 </div>
 
                 <!-- 3. Philips -->
-                <div class="brand-flip-card" tabindex="0">
+                <div class="brand-flip-card">
                   <div class="brand-flip-inner">
                     <div class="brand-front">
                       <img src="./images/Phillips-Logo-2008new.png" alt="Philips" class="logo-wide" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
@@ -1444,7 +1464,7 @@
                 </div>
 
                 <!-- 4. Publicis Groupe -->
-                <div class="brand-flip-card" tabindex="0">
+                <div class="brand-flip-card">
                   <div class="brand-flip-inner">
                     <div class="brand-front">
                       <img src="./images/pub.png" alt="Publicis Groupe" class="logo-wide" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
@@ -1458,7 +1478,7 @@
                 </div>
 
                 <!-- 5. Gov.sg -->
-                <div class="brand-flip-card" tabindex="0">
+                <div class="brand-flip-card">
                   <div class="brand-flip-inner">
                     <div class="brand-front">
                       <img src="./images/govsg.png" alt="Gov.sg" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
@@ -1472,7 +1492,7 @@
                 </div>
 
                 <!-- 6. Omnicom Media Group (OMG) -->
-                <div class="brand-flip-card" tabindex="0">
+                <div class="brand-flip-card">
                   <div class="brand-flip-inner">
                     <div class="brand-front">
                       <img src="./images/omg.png" alt="Omnicom Media Group" class="logo-wide" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
@@ -1486,7 +1506,7 @@
                 </div>
 
                 <!-- 7. Apple -->
-                <div class="brand-flip-card" tabindex="0">
+                <div class="brand-flip-card">
                   <div class="brand-flip-inner">
                     <div class="brand-front">
                       <img src="./images/apple.svg" alt="Apple" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
@@ -1500,7 +1520,7 @@
                 </div>
 
                 <!-- 8. Scoot Airlines -->
-                <div class="brand-flip-card" tabindex="0">
+                <div class="brand-flip-card">
                   <div class="brand-flip-inner">
                     <div class="brand-front">
                       <img src="./images/scoot.png" alt="Scoot Airlines" class="logo-wide" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
@@ -1514,7 +1534,7 @@
                 </div>
 
                 <!-- 9. TryLah Labs -->
-                <div class="brand-flip-card" tabindex="0">
+                <div class="brand-flip-card">
                   <div class="brand-flip-inner">
                     <div class="brand-front">
                       <img src="./images/trylah.png" alt="TryLah Labs" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
@@ -2142,7 +2162,47 @@
       window.addEventListener('scroll', updateActiveSectionOnScroll, { passive: true });
       updateActiveSectionOnScroll();
 
-      /* 2. IntersectionObserver Scroll Reveal */
+      /* 2. Mobile Tap-to-Flip Brand Circles (Auto-Flips Back & Resumes Scrolling) */
+      const marqueeTrack = document.getElementById('brandsMarqueeTrack');
+      const brandCards = document.querySelectorAll('.brand-flip-card');
+      let flipResetTimer = null;
+
+      const resetAllBrandCards = () => {
+        clearTimeout(flipResetTimer);
+        brandCards.forEach(c => c.classList.remove('is-flipped'));
+        if (marqueeTrack) marqueeTrack.classList.remove('is-paused');
+      };
+
+      brandCards.forEach(card => {
+        card.addEventListener('click', (e) => {
+          // Only use tap-toggle on touch devices (desktop handles hover natively)
+          if (window.matchMedia('(hover: hover)').matches) return;
+          e.stopPropagation();
+
+          const wasFlipped = card.classList.contains('is-flipped');
+          resetAllBrandCards();
+
+          if (!wasFlipped) {
+            card.classList.add('is-flipped');
+            if (marqueeTrack) marqueeTrack.classList.add('is-paused');
+            flipResetTimer = setTimeout(resetAllBrandCards, 2200);
+          }
+        });
+      });
+
+      document.addEventListener('click', (e) => {
+        if (!e.target.closest('.brand-flip-card')) {
+          resetAllBrandCards();
+        }
+      });
+
+      window.addEventListener('scroll', () => {
+        if (!window.matchMedia('(hover: hover)').matches) {
+          resetAllBrandCards();
+        }
+      }, { passive: true });
+
+      /* 3. IntersectionObserver Scroll Reveal */
       const reveals = document.querySelectorAll('.reveal');
       if ('IntersectionObserver' in window) {
         const observer = new IntersectionObserver(
@@ -2161,7 +2221,7 @@
         reveals.forEach(el => el.classList.add('is-visible'));
       }
 
-      /* 3. Case Study Pop-Up Modals (Only Triggered by Hovering or Tapping "More →") */
+      /* 4. Case Study Pop-Up Modals (Only Triggered by Hovering or Tapping "More →") */
       const backdrop = document.getElementById('modalBackdrop');
       const moreTriggers = document.querySelectorAll('.more-trigger-btn[data-modal]');
       const dialogs = document.querySelectorAll('.modal-dialog');
@@ -2191,6 +2251,7 @@
 
       moreTriggers.forEach(btn => {
         btn.addEventListener('mouseenter', () => {
+          if (!window.matchMedia('(hover: hover)').matches) return;
           clearTimeout(closeHoverTimer);
           openHoverTimer = setTimeout(() => openModal(btn.dataset.modal), 150);
         });
@@ -2208,6 +2269,7 @@
           clearTimeout(closeHoverTimer);
         });
         dialog.addEventListener('mouseleave', () => {
+          if (!window.matchMedia('(hover: hover)').matches) return;
           closeHoverTimer = setTimeout(closeModal, 220);
         });
       });
@@ -2226,7 +2288,7 @@
         if (e.key === 'Escape') closeModal();
       });
 
-      /* 4. Filterable Roles, Education & Certs Cards */
+      /* 5. Filterable Roles, Education & Certs Cards */
       const filterBtns = document.querySelectorAll('.filter-btn');
       const expCards = document.querySelectorAll('#experienceGrid [data-category]');
 
