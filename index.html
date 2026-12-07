@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Petrina's Portfolio — Growth & Performance Marketing</title>
+  <title>Petrina's Portfolio — Growth &amp; Performance Marketing</title>
   <meta name="description" content="Performance & Growth Marketer scaling multi-market paid acquisition across Meta, TikTok, and Google, with hands-on MMP tracking and data reporting across YouTrip, Shopee, OMG, and Publicis." />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -24,12 +24,13 @@
       --muted: #566157;
       --terracotta: #C85A3B;
       --terracotta-soft: #F7E5DF;
+      --sage-accent: #5A7247;
       --border-ink: rgba(34, 43, 35, 0.16);
-      --shadow-sheet: 0 18px 46px rgba(34, 43, 35, 0.09);
+      --shadow-sheet: 0 20px 50px rgba(34, 43, 35, 0.1);
       --shadow-card: 0 10px 24px rgba(34, 43, 35, 0.06);
     }
 
-    * {
+- {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
@@ -151,7 +152,6 @@
       transform: translateX(-3px);
     }
 
-    /* Active Left Tab Grows Wider, Taller & Bigger */
     .left-tab.active {
       width: 62px;
       padding: 20px 9px;
@@ -233,11 +233,35 @@
       min-width: 0;
     }
 
+    /* Subtle Binder Punched Holes Along Left Spine */
+    .binder-holes {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 14px;
+      width: 12px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-around;
+      padding: 48px 0;
+      pointer-events: none;
+      z-index: 15;
+    }
+
+    .binder-hole {
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      background: var(--bg-mist);
+      border: 1px solid rgba(34, 43, 35, 0.18);
+      box-shadow: inset 0 1px 3px rgba(34, 43, 35, 0.16);
+    }
+
     /* =========================================================
        SECTIONS (COHESIVE CREAM, SAGE & SAND PALETTE)
        ========================================================= */
     .sheet-section {
-      padding: 44px 48px 50px;
+      padding: 44px 48px 50px 54px;
       position: relative;
       scroll-margin-top: 24px;
     }
@@ -268,7 +292,7 @@
       flex-wrap: wrap;
       gap: 12px;
       padding-bottom: 20px;
-      margin-bottom: 28px;
+      margin-bottom: 30px;
       border-bottom: 1.5px dotted rgba(34, 43, 35, 0.2);
     }
 
@@ -280,59 +304,25 @@
       text-decoration: none;
     }
 
-    .cover-header-actions {
-      display: flex;
+    .availability-pill {
+      display: inline-flex;
       align-items: center;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
-
-    .header-pill-btn {
-      background: #FFFFFF;
+      gap: 7px;
+      background: var(--sec-sage);
+      border: 1px solid rgba(90, 114, 71, 0.28);
       color: var(--ink);
-      border: 1.5px solid var(--border-ink);
-      padding: 7px 14px;
-      border-radius: 99px;
-      font-size: 0.78rem;
+      font-size: 0.76rem;
       font-weight: 700;
-      text-decoration: none;
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      transition: border-color 0.2s, background-color 0.2s, color 0.2s, transform 0.15s;
-    }
-
-    .header-pill-btn:hover {
-      border-color: var(--terracotta);
-      background: var(--terracotta-soft);
-      transform: translateY(-1px);
-    }
-
-    .header-pill-btn.primary {
-      background: var(--ink);
-      color: var(--sheet-cream);
-      border-color: var(--ink);
-    }
-
-    .header-pill-btn.primary:hover {
-      background: var(--terracotta);
-      border-color: var(--terracotta);
-      color: #FFFFFF;
-    }
-
-    .eyebrow-tag {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      background: var(--terracotta-soft);
-      color: var(--terracotta);
-      border: 1px solid rgba(200, 90, 59, 0.24);
       padding: 5px 12px;
       border-radius: 99px;
-      font-size: 0.75rem;
-      font-weight: 700;
-      letter-spacing: 0.03em;
-      margin-bottom: 14px;
+    }
+
+    .status-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--sage-accent);
+      box-shadow: 0 0 0 3px rgba(90, 114, 71, 0.2);
     }
 
     .hero-grid {
@@ -344,22 +334,23 @@
 
     h1 {
       font-family: 'Instrument Serif', Georgia, serif;
-      font-size: clamp(2.15rem, 4.5vw, 3.45rem);
+      font-size: clamp(2.05rem, 4.4vw, 3.45rem);
       font-weight: 400;
-      line-height: 1.07;
+      line-height: 1.08;
       letter-spacing: -0.02em;
       color: var(--ink);
-      margin-bottom: 16px;
-      max-width: 630px;
+      margin-bottom: 18px;
+      max-width: 620px;
     }
 
-    h1 em {
-      font-style: italic;
+    h1 span.pipe {
       color: var(--terracotta);
+      font-weight: 400;
+      margin: 0 2px;
     }
 
     .hero-sub {
-      font-size: clamp(0.95rem, 2vw, 1rem);
+      font-size: clamp(0.95rem, 2vw, 1.01rem);
       color: var(--muted);
       max-width: 580px;
       line-height: 1.7;
@@ -429,11 +420,50 @@
       pointer-events: none;
     }
 
+    /* Compact 3-Pillar Growth Approach Strip (Adds Personality & Visual Rhythm) */
+    .approach-strip {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-top: 28px;
+    }
+
+    .approach-card {
+      background: #FFFFFF;
+      border: 1px solid var(--border-ink);
+      border-left: 3px solid var(--terracotta);
+      border-radius: 10px;
+      padding: 13px 15px;
+    }
+
+    .approach-card:nth-child(2) {
+      border-left-color: var(--sage-accent);
+    }
+
+    .approach-card:nth-child(3) {
+      border-left-color: var(--ink);
+    }
+
+    .approach-card strong {
+      display: block;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--ink);
+      margin-bottom: 3px;
+    }
+
+    .approach-card span {
+      display: block;
+      font-size: 0.77rem;
+      color: var(--muted);
+      line-height: 1.45;
+    }
+
     /* =========================================================
        CONTINUOUS AUTO-SCROLLING TICKER (MARQUEE) OF BRAND FLIP CIRCLES
        ========================================================= */
     .brands-zone {
-      margin-top: 36px;
+      margin-top: 32px;
       padding-top: 24px;
       border-top: 1.5px dotted rgba(34, 43, 35, 0.2);
     }
@@ -442,7 +472,7 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 6px;
+      margin-bottom: 8px;
     }
 
     .brands-zone-title {
@@ -453,16 +483,10 @@
       color: var(--terracotta);
     }
 
-    .brands-zone-hint {
-      font-size: 0.72rem;
-      color: var(--muted);
-      font-weight: 500;
-    }
-
     .brands-marquee-viewport {
       width: 100%;
       overflow: hidden;
-      padding: 20px 0 24px;
+      padding: 22px 0 26px;
       position: relative;
       -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 5%, #000 95%, transparent 100%);
       mask-image: linear-gradient(to right, transparent 0%, #000 5%, #000 95%, transparent 100%);
@@ -526,15 +550,19 @@
     }
 
     @keyframes brandsTicker {
-      0% { transform: translate3d(0, 0, 0); }
-      100% { transform: translate3d(-50%, 0, 0); }
+      0% {
+        transform: translate3d(0, 0, 0);
+      }
+      100% {
+        transform: translate3d(-50%, 0, 0);
+      }
     }
 
     .brand-flip-card {
-      width: 132px;
-      min-width: 132px;
-      height: 132px;
-      flex: 0 0 132px;
+      width: 138px;
+      min-width: 138px;
+      height: 138px;
+      flex: 0 0 138px;
       flex-shrink: 0;
       border-radius: 50%;
       perspective: 1000px;
@@ -614,7 +642,7 @@
 
     .brand-back strong {
       font-family: 'Instrument Serif', Georgia, serif;
-      font-size: 1.18rem;
+      font-size: 1.22rem;
       font-weight: 400;
       line-height: 1.1;
       color: #FFFFFF;
@@ -622,7 +650,7 @@
     }
 
     .brand-back span {
-      font-size: 0.7rem;
+      font-size: 0.72rem;
       line-height: 1.26;
       color: #D9E2CE;
       font-weight: 500;
@@ -665,6 +693,7 @@
     .impact-card {
       background: #FFFFFF;
       border: 1px solid var(--border-ink);
+      border-top: 3px solid var(--terracotta);
       border-radius: 14px;
       padding: 20px;
       display: flex;
@@ -673,6 +702,10 @@
       transition: transform 0.25s ease, box-shadow 0.25s ease;
     }
 
+    .impact-card:nth-child(2) { border-top-color: var(--sage-accent); }
+    .impact-card:nth-child(3) { border-top-color: #E08A3C; }
+    .impact-card:nth-child(4) { border-top-color: var(--ink); }
+
     .impact-card:hover {
       transform: scale(1.03) translateY(-3px);
       box-shadow: var(--shadow-card);
@@ -680,7 +713,7 @@
 
     .impact-card h3 {
       font-family: 'Instrument Serif', Georgia, serif;
-      font-size: clamp(1.75rem, 3.2vw, 2.1rem);
+      font-size: clamp(1.85rem, 3.2vw, 2.2rem);
       font-weight: 400;
       line-height: 1.05;
       color: var(--ink);
@@ -721,7 +754,7 @@
     }
 
     /* =========================================================
-       SECTION 03: EXPERIENCE, CASE STUDIES & CATEGORISED TOOLKIT
+       SECTION 03: EXPERIENCE, CASE STUDIES & CATEGORIZED TOOLKIT
        ========================================================= */
     .filter-bar {
       display: inline-flex;
@@ -847,18 +880,7 @@
     .exp-card p {
       font-size: 0.88rem;
       color: var(--muted);
-      margin-bottom: 14px;
-    }
-
-    .outcome-banner {
-      background: var(--sec-sage);
-      border-left: 3px solid var(--terracotta);
-      padding: 7px 11px;
-      border-radius: 0 8px 8px 0;
-      font-size: 0.78rem;
-      font-weight: 600;
-      color: var(--ink);
-      margin-bottom: 14px;
+      margin-bottom: 16px;
     }
 
     .exp-footer {
@@ -886,6 +908,7 @@
       border-radius: 6px;
     }
 
+    /* Interactive "More →" Trigger Button */
     .more-trigger-btn {
       background: var(--terracotta-soft);
       border: 1px solid rgba(200, 90, 59, 0.28);
@@ -903,55 +926,50 @@
     }
 
     .more-trigger-btn:hover,
-    .more-trigger-btn:focus-visible {
+    .more-trigger-btn:focus {
       background: var(--terracotta);
       color: #FFFFFF;
       transform: translateX(2px);
       outline: none;
     }
 
-    /* Categorised MarTech & Analytics Toolkit */
+    /* Structured 3-Column MarTech Toolkit */
     .toolkit-strip {
       margin-top: 28px;
       padding-top: 24px;
       border-top: 1.5px dotted rgba(34, 43, 35, 0.2);
     }
 
-    .toolkit-strip-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 14px;
-    }
-
-    .toolkit-strip-header h4 {
+    .toolkit-strip h4 {
       font-size: 0.76rem;
       font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.08em;
       color: var(--terracotta);
+      margin-bottom: 14px;
     }
 
-    .toolkit-groups-grid {
+    .toolkit-pillars-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 12px;
     }
 
-    .toolkit-group-card {
+    .toolkit-pillar-box {
       background: #FFFFFF;
       border: 1px solid var(--border-ink);
       border-radius: 12px;
       padding: 14px 16px;
     }
 
-    .toolkit-group-card h5 {
+    .toolkit-pillar-label {
+      display: block;
       font-size: 0.72rem;
       font-weight: 700;
       text-transform: uppercase;
-      letter-spacing: 0.06em;
+      letter-spacing: 0.05em;
       color: var(--muted);
-      margin-bottom: 10px;
+      margin-bottom: 8px;
     }
 
     .toolkit-pills {
@@ -963,15 +981,15 @@
     .toolkit-pill {
       background: var(--sec-sage);
       color: var(--ink);
-      font-size: 0.75rem;
+      font-size: 0.74rem;
       font-weight: 600;
-      padding: 4px 9px;
+      padding: 3px 9px;
       border-radius: 6px;
       transition: transform 0.18s ease, background-color 0.18s ease;
     }
 
     .toolkit-pill:hover {
-      transform: translateY(-1px);
+      transform: scale(1.05);
       background: var(--terracotta-soft);
     }
 
@@ -1002,10 +1020,10 @@
       background: #FFFFFF;
       color: var(--ink);
       border: 1.5px solid var(--border-ink);
-      padding: 12px 22px;
+      padding: 12px 24px;
       border-radius: 10px;
       font-family: inherit;
-      font-size: 0.9rem;
+      font-size: 0.92rem;
       font-weight: 700;
       text-decoration: none;
       cursor: pointer;
@@ -1025,29 +1043,6 @@
       box-shadow: 0 8px 18px rgba(34, 43, 35, 0.09);
     }
 
-    .toast {
-      position: fixed;
-      bottom: 24px;
-      left: 50%;
-      transform: translateX(-50%) translateY(20px);
-      background: var(--ink);
-      color: var(--sheet-cream);
-      border: 1px solid var(--terracotta);
-      padding: 10px 20px;
-      border-radius: 99px;
-      font-size: 0.84rem;
-      font-weight: 600;
-      opacity: 0;
-      pointer-events: none;
-      transition: opacity 0.25s ease, transform 0.25s ease;
-      z-index: 300;
-    }
-
-    .toast.show {
-      opacity: 1;
-      transform: translateX(-50%) translateY(0);
-    }
-
     /* Scroll Reveal */
     .reveal {
       opacity: 0;
@@ -1061,12 +1056,12 @@
     }
 
     /* =========================================================
-       CASE STUDY POP-UP MODALS
+       CASE STUDY POP-UP MODALS WITH VISUAL CAMPAIGN DASHBOARDS
        ========================================================= */
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(34, 43, 35, 0.52);
+      background: rgba(34, 43, 35, 0.5);
       backdrop-filter: blur(6px);
       -webkit-backdrop-filter: blur(6px);
       display: flex;
@@ -1088,11 +1083,11 @@
       background: var(--sheet-cream);
       color: var(--ink);
       border-radius: 16px;
-      max-width: 660px;
+      max-width: 650px;
       width: 100%;
       max-height: 88vh;
       overflow-y: auto;
-      padding: 28px 30px;
+      padding: 30px;
       box-shadow: 0 24px 60px rgba(34, 43, 35, 0.25);
       display: none;
       transform: translateY(12px) scale(0.98);
@@ -1109,9 +1104,9 @@
       justify-content: space-between;
       align-items: flex-start;
       gap: 16px;
-      padding-bottom: 14px;
+      padding-bottom: 16px;
       border-bottom: 1px solid var(--border-ink);
-      margin-bottom: 16px;
+      margin-bottom: 18px;
     }
 
     .modal-eyebrow-wrap {
@@ -1147,7 +1142,6 @@
       color: var(--ink);
       cursor: pointer;
       flex-shrink: 0;
-      transition: background 0.2s, color 0.2s;
     }
 
     .modal-close:hover {
@@ -1157,61 +1151,37 @@
 
     .modal-body {
       display: grid;
-      gap: 15px;
+      gap: 16px;
     }
 
     .modal-block h4 {
-      font-size: 0.78rem;
+      font-size: 0.8rem;
       text-transform: uppercase;
-      letter-spacing: 0.06em;
+      letter-spacing: 0.05em;
       color: var(--terracotta);
-      margin-bottom: 5px;
+      margin-bottom: 4px;
     }
 
     .modal-block p {
-      font-size: 0.91rem;
+      font-size: 0.92rem;
       color: var(--muted);
     }
 
-    .modal-list {
-      padding-left: 18px;
-      display: grid;
-      gap: 6px;
-      font-size: 0.9rem;
-      color: var(--muted);
-    }
-
-    .modal-list strong {
-      color: var(--ink);
-    }
-
-    .impact-callout {
-      background: var(--sec-sage);
-      border: 1px solid var(--border-ink);
-      border-left: 4px solid var(--terracotta);
-      border-radius: 10px;
-      padding: 11px 15px;
-      font-size: 0.87rem;
-      color: var(--ink);
-    }
-
+    /* Visual Dashboard Window Inside Modals */
     .mockup-slot {
       background: var(--sec-sage);
       border: 1px solid var(--border-ink);
       border-radius: 12px;
       overflow: hidden;
+      margin-top: 4px;
     }
 
     .mockup-bar {
       background: var(--ink);
-      color: var(--sheet-cream);
-      padding: 7px 12px;
+      padding: 8px 14px;
       display: flex;
-      justify-content: space-between;
       align-items: center;
-      font-size: 0.7rem;
-      font-weight: 600;
-      letter-spacing: 0.04em;
+      justify-content: space-between;
     }
 
     .mockup-dots {
@@ -1226,67 +1196,84 @@
       background: #E5A996;
     }
 
-    .mockup-inner {
-      padding: 14px;
-      display: grid;
-      gap: 10px;
+    .mockup-dots span:nth-child(2) { background: #F4DF86; }
+    .mockup-dots span:nth-child(3) { background: #9EC188; }
+
+    .mockup-bar-label {
+      font-size: 0.7rem;
+      font-weight: 600;
+      color: #D9E2CE;
+      letter-spacing: 0.04em;
     }
 
-    .dash-grid {
+    .mockup-inner {
+      padding: 16px;
+      display: grid;
+      gap: 12px;
+    }
+
+    .dash-metrics-row {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 8px;
     }
 
-    .dash-tile {
+    .dash-stat {
       background: #FFFFFF;
       border: 1px solid var(--border-ink);
       border-radius: 8px;
-      padding: 9px 11px;
+      padding: 10px 12px;
     }
 
-    .dash-tile small {
+    .dash-stat strong {
       display: block;
-      font-size: 0.66rem;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      color: var(--muted);
-      font-weight: 700;
-    }
-
-    .dash-tile strong {
-      display: block;
-      font-size: 0.9rem;
+      font-family: 'Instrument Serif', Georgia, serif;
+      font-size: 1.35rem;
+      font-weight: 400;
+      line-height: 1.1;
       color: var(--ink);
+    }
+
+    .dash-stat span {
+      display: block;
+      font-size: 0.7rem;
+      color: var(--muted);
       margin-top: 2px;
     }
 
-    .modal-nav-footer {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding-top: 14px;
-      border-top: 1px solid var(--border-ink);
-    }
-
-    .modal-nav-btn {
+    .dash-bars {
       background: #FFFFFF;
       border: 1px solid var(--border-ink);
-      color: var(--ink);
-      padding: 7px 14px;
       border-radius: 8px;
-      font-family: inherit;
-      font-size: 0.8rem;
-      font-weight: 600;
-      cursor: pointer;
-      transition: background 0.2s, border-color 0.2s, color 0.2s;
+      padding: 12px;
+      display: grid;
+      gap: 8px;
     }
 
-    .modal-nav-btn:hover {
-      background: var(--ink);
-      color: var(--sheet-cream);
-      border-color: var(--ink);
+    .dash-bar-row {
+      display: grid;
+      grid-template-columns: 115px 1fr auto;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.74rem;
+      font-weight: 600;
     }
+
+    .dash-bar-track {
+      height: 8px;
+      background: var(--sec-sage);
+      border-radius: 99px;
+      overflow: hidden;
+    }
+
+    .dash-bar-fill {
+      height: 100%;
+      background: var(--terracotta);
+      border-radius: 99px;
+    }
+
+    .dash-bar-fill.sage { background: var(--sage-accent); }
+    .dash-bar-fill.ink { background: var(--ink); }
 
     /* =========================================================
        RESPONSIVE BREAKPOINTS (TABLET & MOBILE)
@@ -1295,11 +1282,12 @@
       .impact-grid {
         grid-template-columns: repeat(2, 1fr);
       }
-      .toolkit-groups-grid {
+      .approach-strip,
+      .toolkit-pillars-grid {
         grid-template-columns: 1fr;
       }
       .sheet-section {
-        padding: 36px 32px 42px;
+        padding: 36px 32px 42px 38px;
       }
     }
 
@@ -1310,6 +1298,9 @@
       .outer-bg-vine-right,
       .outer-bg-vine-left {
         opacity: 0.16;
+      }
+      .binder-holes {
+        display: none;
       }
       .binder-workspace {
         grid-template-columns: 44px minmax(0, 1fr);
@@ -1379,7 +1370,7 @@
         height: 50px;
       }
       .brands-zone {
-        margin-top: 28px;
+        margin-top: 26px;
         padding-top: 20px;
       }
       .brands-marquee-group {
@@ -1398,8 +1389,7 @@
       .brand-back span {
         font-size: 0.62rem;
       }
-      .exp-cards-grid,
-      .dash-grid {
+      .exp-cards-grid {
         grid-template-columns: 1fr;
       }
       .exp-card,
@@ -1412,6 +1402,12 @@
       .modal-dialog {
         padding: 20px 18px;
         max-height: 85vh;
+      }
+      .dash-metrics-row {
+        grid-template-columns: 1fr;
+      }
+      .dash-bar-row {
+        grid-template-columns: 95px 1fr auto;
       }
     }
 
@@ -1460,7 +1456,7 @@
 
   <div class="binder-workspace">
 
-    <!-- STICKY LEFT-EDGE BINDER DIVIDER TABS -->
+    <!-- STICKY LEFT-EDGE BINDER DIVIDER TABS (FOLLOWS SCROLL & EXPANDS FOR ACTIVE SECTION) -->
     <nav class="left-tabs-rail" aria-label="Portfolio binder tabs">
 
       <!-- Tab 01: Overview + HIBISCUS STICKER -->
@@ -1556,25 +1552,30 @@
     <!-- UNIFIED FOLDER SHEET -->
     <main class="folder-sheet">
 
+      <!-- Subtle Punched Binder Holes -->
+      <div class="binder-holes" aria-hidden="true">
+        <span class="binder-hole"></span>
+        <span class="binder-hole"></span>
+        <span class="binder-hole"></span>
+        <span class="binder-hole"></span>
+        <span class="binder-hole"></span>
+        <span class="binder-hole"></span>
+      </div>
+
       <!-- =========================================================
-           01. OVERVIEW (COVER PAGE)
+1. OVERVIEW (COVER PAGE)
            ========================================================= -->
       <section id="overview" class="sheet-section sec-overview reveal">
-        <!-- Clean Cover Header with Quick Resume & Contact Pills -->
         <div class="cover-header-row">
-          <a href="#overview" class="cover-name">Petrina Ho</a>
-          <div class="cover-header-actions">
-            <a href="./Petrina_Resume_2026.pdf" target="_blank" rel="noopener" class="header-pill-btn">Resume (PDF) ↗</a>
-            <a href="#contact" class="header-pill-btn primary">Get in Touch</a>
-          </div>
+          <a href="#overview" class="cover-name">Petrina's Portfolio</a>
+          <span class="availability-pill"><span class="status-dot"></span> Singapore • Growth &amp; Performance</span>
         </div>
 
         <div class="hero-grid">
           <div>
-            <div class="eyebrow-tag">Growth Marketing • Media Buying & Planning • Analytics</div>
-            <h1>Growth & Performance Marketer scaling multi-market <em>paid acquisition</em> and brand narratives.</h1>
+            <h1>Growth Marketing <span class="pipe">|</span> Media Buying &amp; Planning <span class="pipe">|</span> Analytics</h1>
             <p class="hero-sub">
-              Marketing & English undergraduate at SUSS managing up to <strong>$5k/day ad spend</strong> across <strong>Meta, TikTok, Google & ASA</strong>, with hands-on <strong>AppsFlyer</strong> attribution and commercial reporting across fintech and e-commerce (<strong>YouTrip, Shopee, OMG, Publicis</strong>).
+              Performance &amp; Growth Marketer scaling multi-market paid acquisition across <strong>Meta, TikTok, and Google</strong>. Experienced in campaign pacing, <strong>AppsFlyer</strong> attribution, CRM support, and creative optimisation across fintech and e-commerce (<strong>YouTrip, Shopee, OMG, Publicis</strong>).
             </p>
           </div>
 
@@ -1603,17 +1604,33 @@
           </div>
         </div>
 
+        <!-- 3-Pillar Growth Approach Strip -->
+        <div class="approach-strip">
+          <div class="approach-card">
+            <strong>0-to-1 Channel Pilots</strong>
+            <span>Testing new ad surfaces &amp; expansion markets with disciplined daily KYC pacing.</span>
+          </div>
+          <div class="approach-card">
+            <strong>Creative + Attribution</strong>
+            <span>Pairing KOL Spark Ads &amp; asset readaptation with clean AppsFlyer event hygiene.</span>
+          </div>
+          <div class="approach-card">
+            <strong>Commercial Storytelling</strong>
+            <span>Turning raw GMV, AMS &amp; Power BI data into clear client QBR decisions.</span>
+          </div>
+        </div>
+
         <!-- Continuous Auto-Scrolling Ticker (Marquee) of Circular Brand Flip Cards -->
         <div class="brands-zone">
           <div class="brands-zone-header">
-            <span class="brands-zone-title">Brands & Organisations Worked With</span>
-            <span class="brands-zone-hint">Hover or tap any badge to flip</span>
+            <span class="brands-zone-title">Brands &amp; Organisations Worked With</span>
           </div>
 
           <div class="brands-marquee-viewport">
             <div class="brands-marquee-track" id="brandsMarqueeTrack">
               <!-- Group A -->
               <div class="brands-marquee-group">
+                <!-- 1. YouTrip -->
                 <div class="brand-flip-card">
                   <div class="brand-flip-inner">
                     <div class="brand-front">
@@ -1627,6 +1644,7 @@
                   </div>
                 </div>
 
+                <!-- 2. Shopee -->
                 <div class="brand-flip-card">
                   <div class="brand-flip-inner">
                     <div class="brand-front">
@@ -1640,6 +1658,7 @@
                   </div>
                 </div>
 
+                <!-- 3. Philips -->
                 <div class="brand-flip-card">
                   <div class="brand-flip-inner">
                     <div class="brand-front">
@@ -1653,6 +1672,7 @@
                   </div>
                 </div>
 
+                <!-- 4. Publicis Groupe -->
                 <div class="brand-flip-card">
                   <div class="brand-flip-inner">
                     <div class="brand-front">
@@ -1666,6 +1686,7 @@
                   </div>
                 </div>
 
+                <!-- 5. Gov.sg -->
                 <div class="brand-flip-card">
                   <div class="brand-flip-inner">
                     <div class="brand-front">
@@ -1679,6 +1700,7 @@
                   </div>
                 </div>
 
+                <!-- 6. Omnicom Media Group (OMG) -->
                 <div class="brand-flip-card">
                   <div class="brand-flip-inner">
                     <div class="brand-front">
@@ -1692,6 +1714,7 @@
                   </div>
                 </div>
 
+                <!-- 7. Apple -->
                 <div class="brand-flip-card">
                   <div class="brand-flip-inner">
                     <div class="brand-front">
@@ -1705,6 +1728,7 @@
                   </div>
                 </div>
 
+                <!-- 8. Scoot Airlines -->
                 <div class="brand-flip-card">
                   <div class="brand-flip-inner">
                     <div class="brand-front">
@@ -1718,6 +1742,7 @@
                   </div>
                 </div>
 
+                <!-- 9. TryLah Labs -->
                 <div class="brand-flip-card">
                   <div class="brand-flip-inner">
                     <div class="brand-front">
@@ -1734,6 +1759,7 @@
 
               <!-- Group B (Seamless Duplicate for Infinite Loop) -->
               <div class="brands-marquee-group" aria-hidden="true">
+                <!-- 1. YouTrip -->
                 <div class="brand-flip-card">
                   <div class="brand-flip-inner">
                     <div class="brand-front">
@@ -1747,6 +1773,7 @@
                   </div>
                 </div>
 
+                <!-- 2. Shopee -->
                 <div class="brand-flip-card">
                   <div class="brand-flip-inner">
                     <div class="brand-front">
@@ -1760,6 +1787,7 @@
                   </div>
                 </div>
 
+                <!-- 3. Philips -->
                 <div class="brand-flip-card">
                   <div class="brand-flip-inner">
                     <div class="brand-front">
@@ -1773,6 +1801,7 @@
                   </div>
                 </div>
 
+                <!-- 4. Publicis Groupe -->
                 <div class="brand-flip-card">
                   <div class="brand-flip-inner">
                     <div class="brand-front">
@@ -1786,6 +1815,7 @@
                   </div>
                 </div>
 
+                <!-- 5. Gov.sg -->
                 <div class="brand-flip-card">
                   <div class="brand-flip-inner">
                     <div class="brand-front">
@@ -1799,6 +1829,7 @@
                   </div>
                 </div>
 
+                <!-- 6. Omnicom Media Group (OMG) -->
                 <div class="brand-flip-card">
                   <div class="brand-flip-inner">
                     <div class="brand-front">
@@ -1812,6 +1843,7 @@
                   </div>
                 </div>
 
+                <!-- 7. Apple -->
                 <div class="brand-flip-card">
                   <div class="brand-flip-inner">
                     <div class="brand-front">
@@ -1825,6 +1857,7 @@
                   </div>
                 </div>
 
+                <!-- 8. Scoot Airlines -->
                 <div class="brand-flip-card">
                   <div class="brand-flip-inner">
                     <div class="brand-front">
@@ -1838,6 +1871,7 @@
                   </div>
                 </div>
 
+                <!-- 9. TryLah Labs -->
                 <div class="brand-flip-card">
                   <div class="brand-flip-inner">
                     <div class="brand-front">
@@ -1857,7 +1891,7 @@
       </section>
 
       <!-- =========================================================
-           02. CORE IMPACT
+02. CORE IMPACT
            ========================================================= -->
       <section id="impact" class="sheet-section sec-impact reveal">
         <div class="section-header-row">
@@ -1880,7 +1914,7 @@
           <article class="impact-card">
             <div>
               <h3>5 Markets</h3>
-              <p>Launched & optimised campaigns across SG, TH, AU, MY & VN</p>
+              <p>Launched &amp; optimised campaigns across SG, TH, AU, MY &amp; VN</p>
             </div>
             <div class="impact-logos">
               <span class="impact-logo-circle" title="YouTrip">
@@ -1895,7 +1929,7 @@
           <article class="impact-card">
             <div>
               <h3>60+ Brands</h3>
-              <p>Managed FMCG performance & inventory trackers, incl. Philips</p>
+              <p>Managed FMCG performance &amp; inventory trackers, incl. Philips</p>
             </div>
             <div class="impact-logos">
               <span class="impact-logo-circle" title="Shopee">
@@ -1907,7 +1941,7 @@
           <article class="impact-card">
             <div>
               <h3>5+ Platforms</h3>
-              <p>Hands-on execution across Meta, TikTok, Google, ASA & X</p>
+              <p>Hands-on execution across Meta, TikTok, Google, ASA &amp; X</p>
             </div>
             <div class="impact-logos">
               <span class="impact-logo-circle" title="YouTrip">
@@ -1925,11 +1959,11 @@
       </section>
 
       <!-- =========================================================
-           03. EXPERIENCE, CASE STUDIES & CATEGORISED TOOLKIT
+03. EXPERIENCE, CASE STUDIES & TOOLKIT
            ========================================================= -->
       <section id="experience" class="sheet-section sec-experience reveal">
         <div class="section-header-row">
-          <h2 class="section-title">Experience & Case Studies <span class="title-emoji" aria-hidden="true">💼</span></h2>
+          <h2 class="section-title">Experience &amp; Case Studies <span class="title-emoji" aria-hidden="true">💼</span></h2>
           <div class="filter-bar" role="tablist" aria-label="Filter experience">
             <button class="filter-btn active" data-filter="work" role="tab" aria-selected="true">Roles</button>
             <button class="filter-btn" data-filter="edu" role="tab" aria-selected="false">Education</button>
@@ -1938,7 +1972,7 @@
         </div>
 
         <div class="exp-cards-grid" id="experienceGrid">
-          <!-- Role 01: YouTrip -->
+          <!-- Role 01: YouTrip (Hover/Tap "More →" to Pop Up Breakdown) -->
           <article class="exp-card" data-category="work">
             <div>
               <div class="exp-top">
@@ -1949,22 +1983,19 @@
                 <span class="exp-date">May 2026 – Present</span>
               </div>
               <h3>Performance Marketing Intern</h3>
-              <p>Built & scaled multi-market paid acquisition (SG, TH, AU, MY) across Meta, Google, TikTok & ASA, managed KOL Spark Ads, audited AppsFlyer/OneSignal tracking, and piloted ChatGPT Ads.</p>
+              <p>Built &amp; scaled multi-market paid acquisition (SG, TH, AU, MY) across Meta, Google, TikTok &amp; ASA up to $5k/day, managed KOL Spark Ads, audited AppsFlyer/OneSignal tracking, and piloted ChatGPT Ads.</p>
             </div>
-            <div>
-              <div class="outcome-banner">Impact: Scaled daily spend up to $5K/day across 4 APAC markets</div>
-              <div class="exp-footer">
-                <div class="tag-row">
-                  <span class="tag">Meta & TikTok</span>
-                  <span class="tag">AppsFlyer</span>
-                  <span class="tag">ASA</span>
-                </div>
-                <button type="button" class="more-trigger-btn" data-modal="modal-1">Case Study →</button>
+            <div class="exp-footer">
+              <div class="tag-row">
+                <span class="tag">Meta &amp; TikTok</span>
+                <span class="tag">AppsFlyer</span>
+                <span class="tag">ASA</span>
               </div>
+              <button type="button" class="more-trigger-btn" data-modal="modal-1">More →</button>
             </div>
           </article>
 
-          <!-- Role 02: Shopee -->
+          <!-- Role 02: Shopee (Hover/Tap "More →" to Pop Up Breakdown) -->
           <article class="exp-card" data-category="work">
             <div>
               <div class="exp-top">
@@ -1977,20 +2008,17 @@
               <h3>Client Partner Intern</h3>
               <p>Tracked FMCG brand performance and built client-facing QBR decks for Philips using Marketing Solution spends, GMV, and AMS data across 60+ brand trackers.</p>
             </div>
-            <div>
-              <div class="outcome-banner">Impact: Streamlined reporting & QBR decks across 60+ FMCG brands</div>
-              <div class="exp-footer">
-                <div class="tag-row">
-                  <span class="tag">GMV & AMS</span>
-                  <span class="tag">FMCG Strategy</span>
-                  <span class="tag">Client QBRs</span>
-                </div>
-                <button type="button" class="more-trigger-btn" data-modal="modal-2">Case Study →</button>
+            <div class="exp-footer">
+              <div class="tag-row">
+                <span class="tag">GMV &amp; AMS</span>
+                <span class="tag">FMCG Strategy</span>
+                <span class="tag">Client QBRs</span>
               </div>
+              <button type="button" class="more-trigger-btn" data-modal="modal-2">More →</button>
             </div>
           </article>
 
-          <!-- Role 03: Omnicom Media Group -->
+          <!-- Role 03: Omnicom Media Group (Hover/Tap "More →" to Pop Up Breakdown) -->
           <article class="exp-card" data-category="work">
             <div>
               <div class="exp-top">
@@ -2000,50 +2028,44 @@
                 </div>
                 <span class="exp-date">Sep 2023 – Mar 2024</span>
               </div>
-              <h3>Performance Intern (Apple & Scoot Pitch)</h3>
-              <p>Led paid social campaigns on X & TikTok for Apple, managed budget pacing, built Power BI dashboards, ran sitelist evaluations, and pitched Scoot Airlines via OMG LEAP.</p>
+              <h3>Performance Intern (Apple &amp; Scoot Pitch)</h3>
+              <p>Led paid social campaigns on X &amp; TikTok for Apple, managed budget pacing, built Power BI dashboards, ran sitelist evaluations, and pitched Scoot Airlines via OMG LEAP.</p>
             </div>
-            <div>
-              <div class="outcome-banner">Impact: Managed Apple social pacing & selected for OMG LEAP pitch</div>
-              <div class="exp-footer">
-                <div class="tag-row">
-                  <span class="tag">Apple Paid Social</span>
-                  <span class="tag">Power BI</span>
-                  <span class="tag">OMG LEAP</span>
-                </div>
-                <button type="button" class="more-trigger-btn" data-modal="modal-3">Case Study →</button>
+            <div class="exp-footer">
+              <div class="tag-row">
+                <span class="tag">Apple Paid Social</span>
+                <span class="tag">Power BI</span>
+                <span class="tag">OMG LEAP</span>
               </div>
+              <button type="button" class="more-trigger-btn" data-modal="modal-3">More →</button>
             </div>
           </article>
 
-          <!-- Role 04: Publicis Groupe & TryLah Labs -->
+          <!-- Role 04: Publicis Groupe & TryLah Labs (Hover/Tap "More →" to Pop Up Breakdown) -->
           <article class="exp-card" data-category="work">
             <div>
               <div class="exp-top">
                 <div class="exp-org-wrap">
                   <span class="exp-org-logo"><img src="./images/pub.png" alt="Publicis Groupe" /></span>
                   <span class="exp-org-logo"><img src="./images/trylah.png" alt="TryLah Labs" /></span>
-                  <span class="exp-org">Publicis Groupe & TryLah Labs</span>
+                  <span class="exp-org">Publicis Groupe &amp; TryLah Labs</span>
                 </div>
                 <span class="exp-date">2022 – 2024</span>
               </div>
-              <h3>Media Planning (Gov.sg) & Startup Growth</h3>
-              <p>Managed Whole-of-Government (WOG) media planning & EOC decks at Publicis, plus WordPress UI/UX, MJML HTML emails & social growth at TryLah Labs.</p>
+              <h3>Media Planning (Gov.sg) &amp; Startup Growth</h3>
+              <p>Managed Whole-of-Government (WOG) media planning &amp; EOC decks at Publicis, plus WordPress UI/UX, MJML HTML emails &amp; social growth at TryLah Labs.</p>
             </div>
-            <div>
-              <div class="outcome-banner">Impact: Delivered Gov.sg EOC decks & 0-to-1 merchant onboarding</div>
-              <div class="exp-footer">
-                <div class="tag-row">
-                  <span class="tag">WOG Media</span>
-                  <span class="tag">WordPress UX</span>
-                  <span class="tag">MJML Email</span>
-                </div>
-                <button type="button" class="more-trigger-btn" data-modal="modal-4">Case Study →</button>
+            <div class="exp-footer">
+              <div class="tag-row">
+                <span class="tag">WOG Media</span>
+                <span class="tag">WordPress UX</span>
+                <span class="tag">MJML Email</span>
               </div>
+              <button type="button" class="more-trigger-btn" data-modal="modal-4">More →</button>
             </div>
           </article>
 
-          <!-- Education Cards -->
+          <!-- Education Card (Separate) -->
           <article class="exp-card hidden" data-category="edu">
             <div>
               <div class="exp-top">
@@ -2051,11 +2073,11 @@
                 <span class="exp-date">Aug 2024 – Present</span>
               </div>
               <h3>Singapore University of Social Sciences (SUSS)</h3>
-              <p>Bachelor of Arts in Marketing and English Language — combining consumer behaviour, integrated marketing communications, and quantitative analytics with persuasive narrative craft.</p>
+              <p>Bachelor of Arts in Marketing and English Language — focusing on consumer behaviour, integrated marketing communications, and quantitative analytics.</p>
             </div>
             <div class="exp-footer">
               <div class="tag-row">
-                <span class="tag">B.A. Marketing & English</span>
+                <span class="tag">B.A. Marketing &amp; English</span>
                 <span class="tag">Singapore</span>
               </div>
             </div>
@@ -2078,14 +2100,14 @@
             </div>
           </article>
 
-          <!-- Certifications Card -->
+          <!-- Certifications Card (Separate) -->
           <article class="exp-card span-full hidden" data-category="certs">
             <div>
               <div class="exp-top">
-                <span class="exp-org">Credentials & Honours</span>
+                <span class="exp-org">Credentials &amp; Honours</span>
                 <span class="exp-date">2023 – 2025</span>
               </div>
-              <h3>Technical Certifications & Industry Programmes</h3>
+              <h3>Technical Certifications &amp; Industry Programmes</h3>
               <p style="margin-bottom: 10px;">
                 <strong>SQL for Non-Programmers (2025):</strong> Querying relational marketing datasets, cohort segmentation, and funnel performance analysis.<br>
                 <strong>Salesforce Essential Training (2025):</strong> CRM pipeline management, lead lifecycle tracking, and customer data hygiene.<br>
@@ -2102,14 +2124,12 @@
           </article>
         </div>
 
-        <!-- Categorised MarTech & Analytics Toolkit -->
+        <!-- Categorized MarTech & Analytics Toolkit -->
         <div class="toolkit-strip">
-          <div class="toolkit-strip-header">
-            <h4>MarTech & Analytics Toolkit</h4>
-          </div>
-          <div class="toolkit-groups-grid">
-            <div class="toolkit-group-card">
-              <h5>Paid Media</h5>
+          <h4>MarTech &amp; Analytics Toolkit</h4>
+          <div class="toolkit-pillars-grid">
+            <div class="toolkit-pillar-box">
+              <span class="toolkit-pillar-label">Paid Media Platforms</span>
               <div class="toolkit-pills">
                 <span class="toolkit-pill">Meta Ads Manager</span>
                 <span class="toolkit-pill">TikTok Ads Manager</span>
@@ -2118,21 +2138,23 @@
                 <span class="toolkit-pill">X Ads Manager</span>
               </div>
             </div>
-            <div class="toolkit-group-card">
-              <h5>Attribution & CRM</h5>
+
+            <div class="toolkit-pillar-box">
+              <span class="toolkit-pillar-label">Attribution, CRM &amp; BI</span>
               <div class="toolkit-pills">
                 <span class="toolkit-pill">AppsFlyer</span>
                 <span class="toolkit-pill">OneSignal</span>
                 <span class="toolkit-pill">Salesforce</span>
-                <span class="toolkit-pill">MJML</span>
-              </div>
-            </div>
-            <div class="toolkit-group-card">
-              <h5>Analytics & Web</h5>
-              <div class="toolkit-pills">
                 <span class="toolkit-pill">Power BI</span>
                 <span class="toolkit-pill">SQL</span>
                 <span class="toolkit-pill">Excel</span>
+              </div>
+            </div>
+
+            <div class="toolkit-pillar-box">
+              <span class="toolkit-pillar-label">Creative &amp; Lifecycle</span>
+              <div class="toolkit-pills">
+                <span class="toolkit-pill">MJML</span>
                 <span class="toolkit-pill">WordPress</span>
                 <span class="toolkit-pill">Figma</span>
                 <span class="toolkit-pill">Canva</span>
@@ -2143,23 +2165,20 @@
       </section>
 
       <!-- =========================================================
-           04. CONTACT FOOTER
+04. CONTACT FOOTER (EMAIL & LINKEDIN IN UNIFORM BOXES)
            ========================================================= -->
       <footer id="contact" class="sheet-section sec-contact reveal">
         <h2>Let’s talk growth, campaigns, or new opportunities. <span class="title-emoji" aria-hidden="true">💬</span></h2>
 
         <div class="contact-row">
-          <button type="button" class="contact-box-btn" id="copyEmailBtn" data-email="petrinah38@gmail.com">
-            petrinah38@gmail.com <span aria-hidden="true">📋</span>
-          </button>
+          <a href="https://mail.google.com/mail/?view=cm&fs=1&to=petrinah38@gmail.com" target="_blank" rel="noopener" class="contact-box-btn">
+            Email <span aria-hidden="true">✉️</span>
+          </a>
           <a href="https://www.linkedin.com/in/petrina-ho/" target="_blank" rel="noopener" class="contact-box-btn">
             LinkedIn
             <svg width="16" height="16" viewBox="0 0 24 24" fill="#0A66C2" aria-hidden="true">
               <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>
             </svg>
-          </a>
-          <a href="./Petrina_Resume_2026.pdf" target="_blank" rel="noopener" class="contact-box-btn">
-            Resume (PDF) ↗
           </a>
         </div>
       </footer>
@@ -2168,10 +2187,7 @@
 
   </div>
 
-  <!-- COPY TOAST NOTIFICATION -->
-  <div class="toast" id="copyToast" role="status" aria-live="polite">Copied petrinah38@gmail.com!</div>
-
-  <!-- CASE STUDY POP-UP MODALS -->
+  <!-- CASE STUDY POP-UP MODALS WITH VISUAL CAMPAIGN DASHBOARDS -->
   <div class="modal-backdrop" id="modalBackdrop" aria-hidden="true">
 
     <!-- Modal 01 -->
@@ -2182,9 +2198,9 @@
             <span class="exp-org-logo"><img src="./images/youtrip.png" alt="YouTrip" /></span>
             <span class="modal-eyebrow">YouTrip • May 2026 – Present</span>
           </div>
-          <h3 id="modal-1-title">Multi-Market Fintech Acquisition & Expansion</h3>
+          <h3 id="modal-1-title">Multi-Market Fintech Acquisition &amp; Expansion</h3>
         </div>
-        <button class="modal-close" aria-label="Close modal">×</button>
+        <button class="modal-close" aria-label="Close modal">&times;</button>
       </div>
       <div class="modal-body">
         <div class="tag-row">
@@ -2200,32 +2216,26 @@
           <p>Scale regional paid user acquisition efficiently across SG, TH, AU, and MY while maintaining strict KYC conversion tracking and testing new growth channels.</p>
         </div>
         <div class="modal-block">
-          <h4>What I Owned</h4>
-          <ul class="modal-list">
-            <li><strong>Multi-Channel Campaign Ops:</strong> Built, launched, and scaled paid UA campaigns across Meta, Google, TikTok, and ASA with bid and placement exclusions.</li>
-            <li><strong>KOL & Spark Ads Pipeline:</strong> Managed regional creator amplification, content briefs, asset readaptations, naming conventions, and budget splits.</li>
-            <li><strong>Attribution & Expansion Pilots:</strong> Audited AppsFlyer deep links/events and OneSignal CRM segments while launching pilot setups on ChatGPT Ads.</li>
-          </ul>
-        </div>
-        <div class="impact-callout">
-          <strong>Key Outcome:</strong> Monitored daily KYC conversion pacing to support scaling up to <strong>$5K/day</strong> across 4 regional markets with clean MMP attribution.
+          <h4>Execution</h4>
+          <p>Built and scaled campaigns across Meta, Google, TikTok, and ASA with optimised bid strategies and placement exclusions; managed regional KOL boosting &amp; Spark Ads pipelines; audited AppsFlyer deep links/events and OneSignal CRM segments; monitored daily KYC pacing up to $5k/day and launched pilot tests on ChatGPT Ads.</p>
         </div>
         <div class="mockup-slot">
           <div class="mockup-bar">
-            <span>REGIONAL UA & ATTRIBUTION ARCHITECTURE</span>
             <div class="mockup-dots"><span></span><span></span><span></span></div>
+            <span class="mockup-bar-label">REGIONAL UA &amp; MMP PACING SNAPSHOT</span>
           </div>
           <div class="mockup-inner">
-            <div class="dash-grid">
-              <div class="dash-tile"><small>Daily Spend Scale</small><strong>Up to $5,000/day</strong></div>
-              <div class="dash-tile"><small>Active Markets</small><strong>SG • TH • AU • MY</strong></div>
-              <div class="dash-tile"><small>Primary Event</small><strong>AppsFlyer KYC</strong></div>
+            <div class="dash-metrics-row">
+              <div class="dash-stat"><strong>$5K/Day</strong><span>Scaled Daily Spend Cap</span></div>
+              <div class="dash-stat"><strong>4 Markets</strong><span>SG • TH • AU • MY</span></div>
+              <div class="dash-stat"><strong>KYC Postback</strong><span>AppsFlyer + OneSignal QA</span></div>
+            </div>
+            <div class="dash-bars">
+              <div class="dash-bar-row"><span>Meta + KOL Spark</span><div class="dash-bar-track"><div class="dash-bar-fill" style="width: 86%;"></div></div><span>Primary Scale</span></div>
+              <div class="dash-bar-row"><span>TikTok Spark Ads</span><div class="dash-bar-track"><div class="dash-bar-fill sage" style="width: 74%;"></div></div><span>Creator UA</span></div>
+              <div class="dash-bar-row"><span>Google + ASA</span><div class="dash-bar-track"><div class="dash-bar-fill ink" style="width: 68%;"></div></div><span>High-Intent</span></div>
             </div>
           </div>
-        </div>
-        <div class="modal-nav-footer">
-          <button type="button" class="modal-nav-btn" data-target="modal-4">← Case 04</button>
-          <button type="button" class="modal-nav-btn" data-target="modal-2">Case 02 (Shopee) →</button>
         </div>
       </div>
     </div>
@@ -2238,48 +2248,42 @@
             <span class="exp-org-logo"><img src="./images/Shopee-logonew.png" alt="Shopee" /></span>
             <span class="modal-eyebrow">Shopee • Jun 2025 – Aug 2025</span>
           </div>
-          <h3 id="modal-2-title">E-Commerce Growth & Brand Performance Storytelling</h3>
+          <h3 id="modal-2-title">E-Commerce Growth &amp; Brand Performance Storytelling</h3>
         </div>
-        <button class="modal-close" aria-label="Close modal">×</button>
+        <button class="modal-close" aria-label="Close modal">&times;</button>
       </div>
       <div class="modal-body">
         <div class="tag-row">
           <span class="tag">FMCG Strategy</span>
-          <span class="tag">GMV & AMS Analytics</span>
+          <span class="tag">GMV &amp; AMS Analytics</span>
           <span class="tag">Excel Reporting</span>
-          <span class="tag">Client QBR Decks</span>
+          <span class="tag">Client Decks</span>
         </div>
         <div class="modal-block">
           <h4>Challenge</h4>
           <p>Synthesise high-volume marketplace spend and inventory data into actionable growth insights for major FMCG partners.</p>
         </div>
         <div class="modal-block">
-          <h4>What I Owned</h4>
-          <ul class="modal-list">
-            <li><strong>Executive Client Reporting:</strong> Tracked FMCG brand performance and built client-facing business review decks for <strong>Philips</strong>.</li>
-            <li><strong>Commercial Data Consolidation:</strong> Unified Marketing Solution Spends, GMV, and AMS metrics to guide seasonal budget planning.</li>
-            <li><strong>Tracker Hygiene at Scale:</strong> Maintained and streamlined performance and inventory trackers across <strong>60+ FMCG brands</strong>.</li>
-          </ul>
-        </div>
-        <div class="impact-callout">
-          <strong>Key Outcome:</strong> Improved cross-brand reporting accuracy across <strong>60+ FMCG accounts</strong> and delivered data-backed growth decks for Philips.
+          <h4>Execution</h4>
+          <p>Tracked brand performance and built client-facing business review decks for Philips; consolidated Marketing Solution Spends, GMV, and AMS data; maintained and streamlined performance/inventory trackers across 60+ brands.</p>
         </div>
         <div class="mockup-slot">
           <div class="mockup-bar">
-            <span>FMCG COMMERCIAL REPORTING WORKFLOW</span>
             <div class="mockup-dots"><span></span><span></span><span></span></div>
+            <span class="mockup-bar-label">FMCG QBR &amp; PORTFOLIO TRACKER VIEW</span>
           </div>
           <div class="mockup-inner">
-            <div class="dash-grid">
-              <div class="dash-tile"><small>Portfolio Scope</small><strong>60+ FMCG Brands</strong></div>
-              <div class="dash-tile"><small>Core Metrics</small><strong>GMV • AMS • Spend</strong></div>
-              <div class="dash-tile"><small>Key Deliverable</small><strong>Philips QBR Decks</strong></div>
+            <div class="dash-metrics-row">
+              <div class="dash-stat"><strong>60+ Brands</strong><span>Daily Spend &amp; Stock Audit</span></div>
+              <div class="dash-stat"><strong>Philips QBR</strong><span>Client Review Storytelling</span></div>
+              <div class="dash-stat"><strong>GMV × AMS</strong><span>Commercial Spend Matrix</span></div>
+            </div>
+            <div class="dash-bars">
+              <div class="dash-bar-row"><span>AMS Attribution</span><div class="dash-bar-track"><div class="dash-bar-fill" style="width: 82%;"></div></div><span>ROAS Focus</span></div>
+              <div class="dash-bar-row"><span>Inventory Hygiene</span><div class="dash-bar-track"><div class="dash-bar-fill sage" style="width: 90%;"></div></div><span>Zero Stockout</span></div>
+              <div class="dash-bar-row"><span>QBR Deck Delivery</span><div class="dash-bar-track"><div class="dash-bar-fill ink" style="width: 78%;"></div></div><span>Executive Ready</span></div>
             </div>
           </div>
-        </div>
-        <div class="modal-nav-footer">
-          <button type="button" class="modal-nav-btn" data-target="modal-1">← Case 01 (YouTrip)</button>
-          <button type="button" class="modal-nav-btn" data-target="modal-3">Case 03 (OMG) →</button>
         </div>
       </div>
     </div>
@@ -2292,9 +2296,9 @@
             <span class="exp-org-logo"><img src="./images/omg.png" alt="Omnicom Media Group" /></span>
             <span class="modal-eyebrow">Omnicom Media Group • Sep 2023 – Mar 2024</span>
           </div>
-          <h3 id="modal-3-title">Global Tech Paid Social & Pitch Strategy</h3>
+          <h3 id="modal-3-title">Global Tech Paid Social &amp; Pitch Strategy</h3>
         </div>
-        <button class="modal-close" aria-label="Close modal">×</button>
+        <button class="modal-close" aria-label="Close modal">&times;</button>
       </div>
       <div class="modal-body">
         <div class="tag-row">
@@ -2309,32 +2313,26 @@
           <p>Execute high-precision social campaigns under strict global brand standards while optimising placement efficiency.</p>
         </div>
         <div class="modal-block">
-          <h4>What I Owned</h4>
-          <ul class="modal-list">
-            <li><strong>Global Tech Paid Social:</strong> Led social campaign execution on X and TikTok for <strong>Apple</strong>, managing budget pacing and optimisation.</li>
-            <li><strong>BI & Placement QA:</strong> Built Power BI performance dashboards and ran sitelist evaluations to keep media placements brand-safe.</li>
-            <li><strong>OMG LEAP Pitch:</strong> Selected for OMG’s flagship talent programme to conceptualise and pitch a marketing campaign for <strong>Scoot Airlines</strong>.</li>
-          </ul>
-        </div>
-        <div class="impact-callout">
-          <strong>Key Outcome:</strong> Delivered zero-error pacing and Power BI reporting for Apple social campaigns, and graduated from the selective <strong>OMG LEAP</strong> pitch programme.
+          <h4>Execution</h4>
+          <p>Led paid social campaigns on X and TikTok for Apple; oversaw campaign budget pacing, built Power BI reporting dashboards, and ran sitelist evaluations; selected for the OMG LEAP Programme to conceptualise and pitch a marketing campaign for Scoot Airlines.</p>
         </div>
         <div class="mockup-slot">
           <div class="mockup-bar">
-            <span>AGENCY PACING & LEAP PITCH FRAMEWORK</span>
             <div class="mockup-dots"><span></span><span></span><span></span></div>
+            <span class="mockup-bar-label">PAID SOCIAL PACING &amp; OMG LEAP PITCH WORKFLOW</span>
           </div>
           <div class="mockup-inner">
-            <div class="dash-grid">
-              <div class="dash-tile"><small>Client Account</small><strong>Apple (X & TikTok)</strong></div>
-              <div class="dash-tile"><small>Reporting Stack</small><strong>Power BI + Sitelists</strong></div>
-              <div class="dash-tile"><small>Pitch Honour</small><strong>OMG LEAP (Scoot)</strong></div>
+            <div class="dash-metrics-row">
+              <div class="dash-stat"><strong>X &amp; TikTok</strong><span>Apple Paid Social Ops</span></div>
+              <div class="dash-stat"><strong>Power BI</strong><span>Automated Pacing Views</span></div>
+              <div class="dash-stat"><strong>OMG LEAP</strong><span>Scoot Airlines Pitch</span></div>
+            </div>
+            <div class="dash-bars">
+              <div class="dash-bar-row"><span>Sitelist Brand QA</span><div class="dash-bar-track"><div class="dash-bar-fill ink" style="width: 94%;"></div></div><span>100% Compliant</span></div>
+              <div class="dash-bar-row"><span>Budget Pacing</span><div class="dash-bar-track"><div class="dash-bar-fill sage" style="width: 85%;"></div></div><span>Power BI Live</span></div>
+              <div class="dash-bar-row"><span>Scoot Pitch Concept</span><div class="dash-bar-track"><div class="dash-bar-fill" style="width: 80%;"></div></div><span>LEAP Selectee</span></div>
             </div>
           </div>
-        </div>
-        <div class="modal-nav-footer">
-          <button type="button" class="modal-nav-btn" data-target="modal-2">← Case 02 (Shopee)</button>
-          <button type="button" class="modal-nav-btn" data-target="modal-4">Case 04 (Publicis & TryLah) →</button>
         </div>
       </div>
     </div>
@@ -2346,11 +2344,11 @@
           <div class="modal-eyebrow-wrap">
             <span class="exp-org-logo"><img src="./images/pub.png" alt="Publicis Groupe" /></span>
             <span class="exp-org-logo"><img src="./images/trylah.png" alt="TryLah Labs" /></span>
-            <span class="modal-eyebrow">Publicis Groupe & TryLah Labs</span>
+            <span class="modal-eyebrow">Publicis Groupe &amp; TryLah Labs</span>
           </div>
-          <h3 id="modal-4-title">Public Sector Media Planning & Full-Stack Startup Growth</h3>
+          <h3 id="modal-4-title">Public Sector Media Planning &amp; Full-Stack Startup Growth</h3>
         </div>
-        <button class="modal-close" aria-label="Close modal">×</button>
+        <button class="modal-close" aria-label="Close modal">&times;</button>
       </div>
       <div class="modal-body">
         <div class="tag-row">
@@ -2360,35 +2358,25 @@
           <span class="tag">MJML Email</span>
         </div>
         <div class="modal-block">
-          <h4>Overview</h4>
-          <p>Dual showcase highlighting versatility from large-scale public sector media operations to scrappy 0-to-1 startup growth.</p>
+          <h4>Publicis Groupe — Gov.sg (Apr 2024 – Jul 2024)</h4>
+          <p>Managed Whole-of-Government (WOG) media planning, vendor coordination, and End-of-Campaign (EOC) strategic review decks for Gov.sg.</p>
         </div>
         <div class="modal-block">
-          <h4>What I Owned</h4>
-          <ul class="modal-list">
-            <li><strong>Publicis Groupe — Gov.sg (Apr 2024 – Jul 2024):</strong> Managed Whole-of-Government (WOG) media planning, vendor coordination, data QA, and End-of-Campaign (EOC) strategic review decks.</li>
-            <li><strong>TryLah Labs — Fintech Startup (Sep 2022 – Aug 2023):</strong> Ran Instagram, LinkedIn & TikTok content; redesigned website UI/UX on WordPress; coded responsive MJML HTML emails; built merchant onboarding pitch decks.</li>
-          </ul>
-        </div>
-        <div class="impact-callout">
-          <strong>Key Outcome:</strong> Bridges enterprise stakeholder rigor (Gov.sg EOC reporting) with hands-on web, lifecycle email, and merchant acquisition execution.
+          <h4>TryLah Labs (Sep 2022 – Aug 2023)</h4>
+          <p>Managed multi-channel social content, redesigned website UI/UX on WordPress, coded responsive HTML emails in MJML, and built merchant onboarding pitch decks.</p>
         </div>
         <div class="mockup-slot">
           <div class="mockup-bar">
-            <span>ENTERPRISE RIGOR × 0-TO-1 STARTUP EXECUTION</span>
             <div class="mockup-dots"><span></span><span></span><span></span></div>
+            <span class="mockup-bar-label">ENTERPRISE AGENCY × 0-TO-1 STARTUP VERSATILITY</span>
           </div>
           <div class="mockup-inner">
-            <div class="dash-grid">
-              <div class="dash-tile"><small>Public Sector</small><strong>Gov.sg WOG & EOC</strong></div>
-              <div class="dash-tile"><small>Web & Lifecycle</small><strong>WordPress UX + MJML</strong></div>
-              <div class="dash-tile"><small>B2B & Social</small><strong>Merchant Pitch Decks</strong></div>
+            <div class="dash-metrics-row">
+              <div class="dash-stat"><strong>WOG Media</strong><span>Gov.sg Vendor &amp; EOC</span></div>
+              <div class="dash-stat"><strong>WordPress UX</strong><span>Full Site Redesign</span></div>
+              <div class="dash-stat"><strong>MJML HTML</strong><span>Responsive CRM Emails</span></div>
             </div>
           </div>
-        </div>
-        <div class="modal-nav-footer">
-          <button type="button" class="modal-nav-btn" data-target="modal-3">← Case 03 (OMG)</button>
-          <button type="button" class="modal-nav-btn" data-target="modal-1">Case 01 (YouTrip) →</button>
         </div>
       </div>
     </div>
@@ -2436,7 +2424,7 @@
       window.addEventListener('scroll', updateActiveSectionOnScroll, { passive: true });
       updateActiveSectionOnScroll();
 
-      /* 2. Mobile Tap-to-Flip Brand Circles */
+      /* 2. Mobile Tap-to-Flip Brand Circles (Auto-Flips Back & Resumes Scrolling) */
       const marqueeTrack = document.getElementById('brandsMarqueeTrack');
       const brandCards = document.querySelectorAll('.brand-flip-card');
       let flipResetTimer = null;
@@ -2494,48 +2482,57 @@
         reveals.forEach(el => el.classList.add('is-visible'));
       }
 
-      /* 4. Case Study Pop-Up Modals (Click Triggered + Prev/Next Navigation) */
+      /* 4. Case Study Pop-Up Modals (Only Triggered by Hovering or Tapping "More →") */
       const backdrop = document.getElementById('modalBackdrop');
       const moreTriggers = document.querySelectorAll('.more-trigger-btn[data-modal]');
       const dialogs = document.querySelectorAll('.modal-dialog');
-      let lastFocusedElement = null;
+      let openHoverTimer = null;
+      let closeHoverTimer = null;
 
-      const openModal = (modalId, preserveFocus = false) => {
+      const openModal = (modalId) => {
         const targetDialog = document.getElementById(modalId);
         if (!targetDialog || !backdrop) return;
 
-        if (!preserveFocus) {
-          lastFocusedElement = document.activeElement;
-        }
+        clearTimeout(closeHoverTimer);
         dialogs.forEach(d => d.classList.remove('active'));
         targetDialog.classList.add('active');
-        targetDialog.scrollTop = 0;
         backdrop.classList.add('open');
         backdrop.setAttribute('aria-hidden', 'false');
         document.body.classList.add('modal-open');
-
-        const closeBtn = targetDialog.querySelector('.modal-close');
-        if (closeBtn) closeBtn.focus();
       };
 
       const closeModal = () => {
+        clearTimeout(openHoverTimer);
         if (!backdrop || !backdrop.classList.contains('open')) return;
         backdrop.classList.remove('open');
         backdrop.setAttribute('aria-hidden', 'true');
         dialogs.forEach(d => d.classList.remove('active'));
         document.body.classList.remove('modal-open');
-        if (lastFocusedElement) lastFocusedElement.focus();
       };
 
       moreTriggers.forEach(btn => {
+        btn.addEventListener('mouseenter', () => {
+          if (!window.matchMedia('(hover: hover)').matches) return;
+          clearTimeout(closeHoverTimer);
+          openHoverTimer = setTimeout(() => openModal(btn.dataset.modal), 150);
+        });
+        btn.addEventListener('mouseleave', () => {
+          clearTimeout(openHoverTimer);
+        });
         btn.addEventListener('click', (e) => {
           e.stopPropagation();
           openModal(btn.dataset.modal);
         });
       });
 
-      document.querySelectorAll('.modal-nav-btn[data-target]').forEach(btn => {
-        btn.addEventListener('click', () => openModal(btn.dataset.target, true));
+      dialogs.forEach(dialog => {
+        dialog.addEventListener('mouseenter', () => {
+          clearTimeout(closeHoverTimer);
+        });
+        dialog.addEventListener('mouseleave', () => {
+          if (!window.matchMedia('(hover: hover)').matches) return;
+          closeHoverTimer = setTimeout(closeModal, 220);
+        });
       });
 
       document.querySelectorAll('.modal-close').forEach(btn => {
@@ -2572,34 +2569,6 @@
           });
         });
       });
-
-      /* 6. One-Click Email Copy with Toast Notification */
-      const copyEmailBtn = document.getElementById('copyEmailBtn');
-      const copyToast = document.getElementById('copyToast');
-      let toastTimeout;
-
-      if (copyEmailBtn && copyToast) {
-        copyEmailBtn.addEventListener('click', async () => {
-          const email = copyEmailBtn.dataset.email;
-          try {
-            await navigator.clipboard.writeText(email);
-          } catch {
-            const tempInput = document.createElement('input');
-            tempInput.value = email;
-            document.body.appendChild(tempInput);
-            tempInput.select();
-            document.execCommand('copy');
-            document.body.removeChild(tempInput);
-          }
-
-          copyToast.textContent = `Copied ${email}!`;
-          copyToast.classList.add('show');
-          clearTimeout(toastTimeout);
-          toastTimeout = setTimeout(() => {
-            copyToast.classList.remove('show');
-          }, 2400);
-        });
-      }
     });
   </script>
 </body>
