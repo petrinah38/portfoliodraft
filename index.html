@@ -435,6 +435,7 @@
       border-left: 3px solid var(--terracotta);
       border-radius: 10px;
       padding: 14px 15px;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
     }
 
     .approach-card:nth-child(2) {
@@ -443,6 +444,11 @@
 
     .approach-card:nth-child(3) {
       border-left-color: var(--ink);
+    }
+
+    .approach-card:hover {
+      transform: scale(1.03) translateY(-3px);
+      box-shadow: var(--shadow-card);
     }
 
     .approach-card strong {
