@@ -1166,12 +1166,42 @@
       text-transform: uppercase;
       letter-spacing: 0.05em;
       color: var(--terracotta);
-      margin-bottom: 4px;
+      margin-bottom: 6px;
     }
 
     .modal-block p {
       font-size: 0.92rem;
       color: var(--muted);
+      line-height: 1.6;
+    }
+
+    .modal-list {
+      list-style: none;
+      display: grid;
+      gap: 9px;
+      margin-top: 2px;
+    }
+
+    .modal-list li {
+      position: relative;
+      padding-left: 16px;
+      font-size: 0.9rem;
+      color: var(--muted);
+      line-height: 1.58;
+    }
+
+    .modal-list li::before {
+      content: "•";
+      position: absolute;
+      left: 0;
+      top: 0;
+      color: var(--terracotta);
+      font-weight: 700;
+    }
+
+    .modal-list li strong {
+      color: var(--ink);
+      font-weight: 700;
     }
 
     /* Visual Dashboard Window Inside Modals */
@@ -1986,7 +2016,7 @@
                 <span class="exp-date">May 2026 – Present</span>
               </div>
               <h3>Performance Marketing Intern</h3>
-              <p>Scaled multi-market UA across SG, TH, AU, and MY up to $5k/day while leading KOL Spark Ads and AppsFlyer QA.</p>
+              <p>Built & scaled multi-market paid acquisition (SG, TH, AU, MY) across Meta, Google, TikTok & ASA up to $5k/day, managed KOL Spark Ads, audited AppsFlyer/OneSignal tracking, and piloted ChatGPT Ads.</p>
             </div>
             <div class="exp-footer">
               <div class="tag-row">
@@ -2009,7 +2039,7 @@
                 <span class="exp-date">Jun 2025 – Aug 2025</span>
               </div>
               <h3>Client Partner Intern</h3>
-              <p>Managed FMCG performance and built data-backed QBR decks for Philips across 60+ GMV and AMS brand trackers.</p>
+              <p>Tracked FMCG brand performance and built client-facing QBR decks for Philips using Marketing Solution spends, GMV, and AMS data across 60+ brand trackers.</p>
             </div>
             <div class="exp-footer">
               <div class="tag-row">
@@ -2032,7 +2062,7 @@
                 <span class="exp-date">Sep 2023 – Mar 2024</span>
               </div>
               <h3>Performance Intern (Apple & Scoot Pitch)</h3>
-              <p>Ran paid social pacing and Power BI reporting on X and TikTok for Apple, plus contributed to the OMG LEAP Scoot pitch.</p>
+              <p>Led paid social campaigns on X & TikTok for Apple, managed budget pacing, built Power BI dashboards, ran sitelist evaluations, and pitched Scoot Airlines via OMG LEAP.</p>
             </div>
             <div class="exp-footer">
               <div class="tag-row">
@@ -2056,7 +2086,7 @@
                 <span class="exp-date">2022 – 2024</span>
               </div>
               <h3>Media Planning (Gov.sg) & Startup Growth</h3>
-              <p>Managed Whole-of-Government (WOG) media planning and EOC reporting at Publicis, alongside WordPress UX and MJML email growth at TryLah Labs.</p>
+              <p>Managed Whole-of-Government (WOG) media planning & EOC decks at Publicis, plus WordPress UI/UX, MJML HTML emails & social growth at TryLah Labs.</p>
             </div>
             <div class="exp-footer">
               <div class="tag-row">
@@ -2193,7 +2223,7 @@
   <!-- CASE STUDY POP-UP MODALS WITH VISUAL CAMPAIGN DASHBOARDS -->
   <div class="modal-backdrop" id="modalBackdrop" aria-hidden="true">
 
-    <!-- Modal 01 -->
+    <!-- Modal 01: YouTrip -->
     <div class="modal-dialog" id="modal-1" role="dialog" aria-modal="true" aria-labelledby="modal-1-title">
       <div class="modal-header">
         <div>
@@ -2216,11 +2246,15 @@
         </div>
         <div class="modal-block">
           <h4>Challenge</h4>
-          <p>Scale regional paid user acquisition efficiently across SG, TH, AU, and MY while maintaining strict KYC conversion tracking and testing new growth channels.</p>
+          <p>Scale regional user acquisition across SG, TH, AU, and MY up to $5k/day without breaking KYC attribution or bloating CPA in expansion markets.</p>
         </div>
         <div class="modal-block">
           <h4>Execution</h4>
-          <p>Built and scaled campaigns across Meta, Google, TikTok, and ASA with optimised bid strategies and placement exclusions; managed regional KOL boosting & Spark Ads pipelines; audited AppsFlyer deep links/events and OneSignal CRM segments; monitored daily KYC pacing up to $5k/day and launched pilot tests on ChatGPT Ads.</p>
+          <ul class="modal-list">
+            <li><strong>Paid UA & Pacing:</strong> Managed daily spend pacing, bid adjustments, and placement exclusions across Meta, Google, TikTok, and ASA, plus launched early ChatGPT Ads tests.</li>
+            <li><strong>Creator & Ad Pipeline:</strong> Coordinated regional KOL boosting and Spark Ads workflows to turn creator content into scalable paid assets.</li>
+            <li><strong>Tracking & CRM Hygiene:</strong> Audited AppsFlyer deep links, postback events, and OneSignal audience exclusions to keep KYC conversion data clean.</li>
+          </ul>
         </div>
         <div class="mockup-slot">
           <div class="mockup-bar">
@@ -2238,7 +2272,7 @@
       </div>
     </div>
 
-    <!-- Modal 02 -->
+    <!-- Modal 02: Shopee -->
     <div class="modal-dialog" id="modal-2" role="dialog" aria-modal="true" aria-labelledby="modal-2-title">
       <div class="modal-header">
         <div>
@@ -2259,11 +2293,15 @@
         </div>
         <div class="modal-block">
           <h4>Challenge</h4>
-          <p>Synthesise high-volume marketplace spend and inventory data into actionable growth insights for major FMCG partners.</p>
+          <p>Turn fragmented spend, GMV, and inventory data across 60+ FMCG brands into clear commercial recommendations for key accounts like Philips.</p>
         </div>
         <div class="modal-block">
           <h4>Execution</h4>
-          <p>Tracked brand performance and built client-facing business review decks for Philips; consolidated Marketing Solution Spends, GMV, and AMS data; maintained and streamlined performance/inventory trackers across 60+ brands.</p>
+          <ul class="modal-list">
+            <li><strong>Client QBR Storytelling:</strong> Built quarterly business review decks for Philips, translating raw spend and sales data into growth recommendations.</li>
+            <li><strong>Commercial Analytics:</strong> Consolidated Marketing Solution spends, GMV, and AMS metrics to identify top-performing ad levers and ROI gaps.</li>
+            <li><strong>Portfolio Operations:</strong> Streamlined daily performance and stock-level trackers across 60+ FMCG brands to prevent out-of-stock ad waste.</li>
+          </ul>
         </div>
         <div class="mockup-slot">
           <div class="mockup-bar">
@@ -2281,7 +2319,7 @@
       </div>
     </div>
 
-    <!-- Modal 03 -->
+    <!-- Modal 03: Omnicom Media Group (OMG) -->
     <div class="modal-dialog" id="modal-3" role="dialog" aria-modal="true" aria-labelledby="modal-3-title">
       <div class="modal-header">
         <div>
@@ -2303,11 +2341,15 @@
         </div>
         <div class="modal-block">
           <h4>Challenge</h4>
-          <p>Execute high-precision social campaigns under strict global brand standards while optimising placement efficiency.</p>
+          <p>Manage high-visibility paid social campaigns for Apple under strict global brand-safety standards while maintaining budget pacing precision.</p>
         </div>
         <div class="modal-block">
           <h4>Execution</h4>
-          <p>Led paid social campaigns on X and TikTok for Apple; oversaw campaign budget pacing, built Power BI reporting dashboards, and ran sitelist evaluations; selected for the OMG LEAP Programme to conceptualise and pitch a marketing campaign for Scoot Airlines.</p>
+          <ul class="modal-list">
+            <li><strong>Paid Social & Pacing:</strong> Executed and paced X and TikTok campaigns for Apple, ensuring zero overspend across flight windows.</li>
+            <li><strong>Reporting & Brand Safety:</strong> Built automated Power BI pacing dashboards and ran sitelist evaluations to protect placement quality.</li>
+            <li><strong>OMG LEAP Pitch:</strong> Selected for the agency talent programme to conceptualize and pitch a full-funnel campaign for Scoot Airlines.</li>
+          </ul>
         </div>
         <div class="mockup-slot">
           <div class="mockup-bar">
@@ -2325,7 +2367,7 @@
       </div>
     </div>
 
-    <!-- Modal 04 -->
+    <!-- Modal 04: Publicis Groupe & TryLah Labs -->
     <div class="modal-dialog" id="modal-4" role="dialog" aria-modal="true" aria-labelledby="modal-4-title">
       <div class="modal-header">
         <div>
@@ -2347,11 +2389,17 @@
         </div>
         <div class="modal-block">
           <h4>Publicis Groupe — Gov.sg (Apr 2024 – Jul 2024)</h4>
-          <p>Managed Whole-of-Government (WOG) media planning, vendor coordination, and End-of-Campaign (EOC) strategic review decks for Gov.sg.</p>
+          <ul class="modal-list">
+            <li><strong>WOG Media Execution:</strong> Managed Whole-of-Government media plans and vendor coordination across multi-channel public sector campaigns.</li>
+            <li><strong>Post-Campaign Reporting:</strong> Built End-of-Campaign (EOC) strategic review decks evaluating reach, delivery, and media efficiency.</li>
+          </ul>
         </div>
         <div class="modal-block">
           <h4>TryLah Labs (Sep 2022 – Aug 2023)</h4>
-          <p>Managed multi-channel social content, redesigned website UI/UX on WordPress, coded responsive HTML emails in MJML, and built merchant onboarding pitch decks.</p>
+          <ul class="modal-list">
+            <li><strong>Web & Lifecycle Growth:</strong> Redesigned website UI/UX on WordPress and coded responsive HTML CRM emails in MJML.</li>
+            <li><strong>Social & Merchant Acquisition:</strong> Managed multi-channel social content and created onboarding pitch decks to acquire new merchants.</li>
+          </ul>
         </div>
         <div class="mockup-slot">
           <div class="mockup-bar">
